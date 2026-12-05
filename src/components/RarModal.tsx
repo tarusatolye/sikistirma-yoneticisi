@@ -28,13 +28,13 @@ export const RarModal: React.FC<{ t: T; platform: string; downloadPage: string; 
   return (
     <Modal
       title={r.title}
-      icon={<PackageOpen size={14} />}
+      icon={<PackageOpen size={16} />}
       onClose={() => onClose(false)}
       footer={
         <>
           <Button onClick={() => onClose(false)}>{r.cancel}</Button>
           <Button onClick={() => invoke("open_external", { url: downloadPage })} className="flex items-center space-x-1">
-            <ExternalLink size={12} />
+            <ExternalLink size={16} />
             <span>{r.downloadPage}</span>
           </Button>
           <Button kind="primary" onClick={choose}>

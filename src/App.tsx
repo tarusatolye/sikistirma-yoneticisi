@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { dragOutSync, invoke, listen, pathForFile, rendererReady } from "./bridge";
 import { translations, fmt } from "./i18n";
+import { temaIzle } from "./tema";
 import { AppSettings, ArchiveInfo, CompressOptions, FORMAT_CAPS, JobResult, ListResult, RarStatus } from "./types";
 import { buildTree, parentPath, TreeNode } from "./tree";
 import { formatSize, baseName } from "./format";
@@ -101,6 +102,8 @@ export const App: React.FC = () => {
     refreshSettings();
     invoke("get_environment").then(setEnv);
   }, []);
+
+  useEffect(() => temaIzle(settings.theme || "system"), [settings.theme]);
 
   useEffect(() => {
     document.title = archive ? `${archive.info.name} - ${t.appTitle}` : t.appTitle;
@@ -642,6 +645,7 @@ export const App: React.FC = () => {
     <button
       onClick={onClick}
       title={title}
+      aria-label={title}
       disabled={disabled}
       className="p-1.5 text-[#cfd3dc] hover:text-white hover:bg-[#383f4b] rounded transition-colors disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#cfd3dc]"
     >
@@ -687,6 +691,7 @@ export const App: React.FC = () => {
               <button
                 onClick={() => extract("folder", null)}
                 title={t.toolbar.extractFolder}
+                aria-label={t.toolbar.extractFolder}
                 disabled={noArchive}
                 className="p-1.5 text-[#cfd3dc] hover:text-white hover:bg-[#383f4b] rounded-l transition-colors disabled:opacity-35 disabled:hover:bg-transparent"
               >
@@ -695,10 +700,11 @@ export const App: React.FC = () => {
               <button
                 onClick={() => setExtractMenuOpen(!extractMenuOpen)}
                 title={t.toolbar.extract}
+                aria-label={t.toolbar.extract}
                 disabled={noArchive}
                 className="p-1 text-[#8e95a5] hover:text-white hover:bg-[#383f4b] rounded-r border-l border-[#373d47] transition-colors disabled:opacity-35 disabled:hover:bg-transparent"
               >
-                <ChevronDown size={11} />
+                <ChevronDown size={16} />
               </button>
             </div>
             {extractMenuOpen && archive && (
@@ -714,7 +720,7 @@ export const App: React.FC = () => {
                   <button
                     key={label as string}
                     onClick={fn as () => void}
-                    className="w-full text-left px-3 py-1.5 hover:bg-[#352c4d] hover:text-white flex items-center justify-between"
+                    className="w-full text-left px-3 py-1.5 hover:bg-violet-950 hover:text-white flex items-center justify-between"
                   >
                     <span>{label as string}</span>
                     <span className="text-[10px] text-[#8e95a5] font-mono">{key as string}</span>
@@ -724,7 +730,7 @@ export const App: React.FC = () => {
                 <button
                   disabled={!selected.length}
                   onClick={() => extract("to", selected)}
-                  className="w-full text-left px-3 py-1.5 hover:bg-[#352c4d] hover:text-white flex items-center justify-between disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="w-full text-left px-3 py-1.5 hover:bg-violet-950 hover:text-white flex items-center justify-between disabled:opacity-40 disabled:hover:bg-transparent"
                 >
                   <span>{t.toolbar.extractSelected}</span>
                   <span className="text-[11px] text-[#8e95a5] font-mono">{selected.length}</span>
@@ -733,22 +739,22 @@ export const App: React.FC = () => {
             )}
           </div>
 
-          {toolButton(<ShieldCheck size={15} />, t.toolbar.test, testArchive, noArchive)}
+          {toolButton(<ShieldCheck size={16} />, t.toolbar.test, testArchive, noArchive)}
 
           <div className="w-px h-4 bg-[#3d4452] mx-1" />
 
-          {toolButton(<FilePlus2 size={15} />, t.toolbar.add, () => addItems(), noArchive)}
-          {toolButton(<Trash2 size={15} />, t.toolbar.delete, () => deleteItems(selected), noArchive || !selected.length)}
-          {toolButton(<Info size={15} />, `${t.toolbar.info} (Ctrl/⌘+I)`, () => setInfoOpen(true), noArchive)}
+          {toolButton(<FilePlus2 size={16} />, t.toolbar.add, () => addItems(), noArchive)}
+          {toolButton(<Trash2 size={16} />, t.toolbar.delete, () => deleteItems(selected), noArchive || !selected.length)}
+          {toolButton(<Info size={16} />, `${t.toolbar.info} (Ctrl/⌘+I)`, () => setInfoOpen(true), noArchive)}
 
           <div className="w-px h-4 bg-[#3d4452] mx-1" />
 
-          {toolButton(<SettingsIcon size={15} />, t.toolbar.settings, () => invoke("open_settings"))}
+          {toolButton(<SettingsIcon size={16} />, t.toolbar.settings, () => invoke("open_settings"))}
         </div>
 
         <div className="flex items-center space-x-2 w-56 justify-end">
           <div className="relative flex-1">
-            <Search size={14} className="absolute left-2.5 top-2 text-[#8e95a5]" />
+            <Search size={16} className="absolute left-2.5 top-2 text-[#8e95a5]" />
             <input
               ref={searchRef}
               type="text"
@@ -760,8 +766,8 @@ export const App: React.FC = () => {
             />
           </div>
           {archive && (
-            <button onClick={closeArchive} title={t.toolbar.close} className="p-1 text-[#8e95a5] hover:text-white rounded hover:bg-[#343a46]">
-              <X size={14} />
+            <button onClick={closeArchive} title={t.toolbar.close} aria-label={t.toolbar.close} className="p-1 text-[#8e95a5] hover:text-white rounded hover:bg-[#343a46]">
+              <X size={16} />
             </button>
           )}
         </div>
@@ -818,14 +824,14 @@ export const App: React.FC = () => {
                   onClick={openDialog}
                   className="flex items-center space-x-1.5 px-3.5 py-1.5 text-xs bg-violet-600 hover:bg-violet-500 text-white rounded font-medium shadow-sm transition-colors"
                 >
-                  <FolderOpen size={14} />
+                  <FolderOpen size={16} />
                   <span>{t.empty.openButton}</span>
                 </button>
                 <button
                   onClick={() => setCompressItems([])}
                   className="flex items-center space-x-1.5 px-3.5 py-1.5 text-xs bg-[#2d323b] hover:bg-[#383e4a] text-[#cfd3dc] rounded border border-[#3b424e] transition-colors"
                 >
-                  <PackagePlus size={14} />
+                  <PackagePlus size={16} />
                   <span>{t.empty.compressButton}</span>
                 </button>
               </div>
@@ -853,15 +859,15 @@ export const App: React.FC = () => {
         </div>
         {archive && (
           <div className="flex items-center space-x-4 text-[12px] text-[#a0a7b6] font-mono">
-            {selected.length > 0 && <span className="text-[#a78bfa]">{fmt(t.statusBar.selected, { count: selected.length })}</span>}
+            {selected.length > 0 && <span className="text-violet-400">{fmt(t.statusBar.selected, { count: selected.length })}</span>}
             <div className="flex items-center space-x-1.5">
-              <Files size={14} className="text-[#8e95a5]" />
+              <Files size={16} className="text-[#8e95a5]" />
               <span>
                 {fmt(t.statusBar.files, { count: fileCount })}, {fmt(t.statusBar.folders, { count: folderCount })}
               </span>
             </div>
             <div className="flex items-center space-x-1.5">
-              <HardDrive size={14} className="text-[#8e95a5]" />
+              <HardDrive size={16} className="text-[#8e95a5]" />
               <span>
                 {formatSize(totalSize, lang)} → {formatSize(archive.info.archiveSize, lang)}
               </span>
@@ -933,7 +939,7 @@ export const App: React.FC = () => {
       {(updateVersion || updateError) && (
         <div className="fixed bottom-10 right-4 z-50 bg-[#1e232d] border border-violet-500/60 shadow-2xl rounded-lg p-3.5 max-w-sm flex items-start space-x-3 backdrop-blur-md">
           <div className="w-8 h-8 rounded-full bg-violet-500/20 text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
-            <CloudDownload size={18} />
+            <CloudDownload size={16} />
           </div>
           <div className="flex-1 min-w-0">
             <h4 className="text-xs font-semibold text-white">{t.update.ready}</h4>

@@ -48,8 +48,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
     return (
       <aside className="w-10 bg-[#212429] border-r border-[#16181b] flex flex-col items-center select-none">
         <div className="h-10 flex items-center">
-          <button onClick={() => setCollapsed(false)} className="text-[#8e95a5] hover:text-white transition-colors">
-            <PanelLeft size={15} />
+          <button onClick={() => setCollapsed(false)} title={t.sidebar.folders} aria-label={t.sidebar.folders} className="text-[#8e95a5] hover:text-white transition-colors">
+            <PanelLeft size={16} />
           </button>
         </div>
       </aside>
@@ -84,14 +84,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
             }}
             className={`text-[#8e95a5] hover:text-white p-0.5 mr-0.5 ${dirs.length ? "" : "invisible"}`}
           >
-            {isOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+            {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
           </button>
           {node.path === "" ? (
-            <FileArchive size={15} className="text-[#a78bfa] shrink-0" />
+            <FileArchive size={16} className="text-violet-400 shrink-0" />
           ) : isOpen || isSelected ? (
-            <FolderOpen size={15} className="text-[#8e95a5] shrink-0" />
+            <FolderOpen size={16} className="text-[#8e95a5] shrink-0" />
           ) : (
-            <Folder size={15} className="text-[#8e95a5] shrink-0" />
+            <Folder size={16} className="text-[#8e95a5] shrink-0" />
           )}
           <span className="ml-2 truncate">{node.path === "" ? archiveName : node.name}</span>
         </div>
@@ -104,8 +104,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <aside className="w-60 bg-[#212429] border-r border-[#16181b] flex flex-col select-none text-[#cfd3dc] text-[13px] font-sans shrink-0">
       <div className="h-10 px-3 flex items-center justify-between border-b border-[#16181b] text-[#8e95a5]">
         <span className="text-xs font-medium opacity-60">{t.sidebar.folders}</span>
-        <button onClick={() => setCollapsed(true)} className="hover:text-white transition-colors">
-          <PanelLeftClose size={15} />
+        <button onClick={() => setCollapsed(true)} title={t.sidebar.folders} aria-label={t.sidebar.folders} className="hover:text-white transition-colors">
+          <PanelLeftClose size={16} />
         </button>
       </div>
 
@@ -119,12 +119,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             <div className="group flex items-center justify-between px-1.5 py-1 text-[#8e95a5]">
               <button onClick={() => setRecentOpen((o) => !o)} className="flex items-center space-x-1.5 hover:text-white">
-                {recentOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-                <History size={14} />
+                {recentOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                <History size={16} />
                 <span className="text-xs">{t.sidebar.recent}</span>
               </button>
-              <button title={t.sidebar.clearRecent} onClick={onClearRecent} className="tarus-satir-islem p-0.5 hover:text-red-400 rounded">
-                <Trash2 size={12} />
+              <button title={t.sidebar.clearRecent} aria-label={t.sidebar.clearRecent} onClick={onClearRecent} className="tarus-satir-islem p-0.5 hover:text-red-400 rounded">
+                <Trash2 size={16} />
               </button>
             </div>
             {recentOpen &&
@@ -137,7 +137,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     p === activeArchive ? "text-white" : "text-[#a9b0c0] hover:bg-[#282c33]"
                   }`}
                 >
-                  <FileArchive size={13} className="text-[#8e95a5] shrink-0" />
+                  <FileArchive size={16} className="text-[#8e95a5] shrink-0" />
                   <span className="truncate text-xs">{baseName(p)}</span>
                 </div>
               ))}

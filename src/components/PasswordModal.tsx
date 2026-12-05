@@ -17,7 +17,7 @@ export const PasswordModal: React.FC<PasswordModalProps> = ({ t, archiveName, wr
   return (
     <Modal
       title={p.title}
-      icon={<KeyRound size={14} />}
+      icon={<KeyRound size={16} />}
       onClose={() => onSubmit(null)}
       width="max-w-md"
       footer={
@@ -54,7 +54,7 @@ export const PasswordModal: React.FC<PasswordModalProps> = ({ t, archiveName, wr
             onClick={() => setShow((s) => !s)}
             className="absolute right-2 top-1.5 text-[#8e95a5] hover:text-white"
           >
-            {show ? <EyeOff size={14} /> : <Eye size={14} />}
+            {show ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
         </div>
       </form>

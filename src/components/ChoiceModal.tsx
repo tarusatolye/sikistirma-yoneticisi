@@ -20,10 +20,10 @@ export interface ChoiceRequest {
 }
 
 const TONE_ICON = {
-  info: <Info size={14} className="text-violet-400" />,
-  success: <CircleCheck size={14} className="text-emerald-400" />,
-  error: <TriangleAlert size={14} className="text-red-400" />,
-  question: <CircleHelp size={14} className="text-violet-400" />,
+  info: <Info size={16} className="text-violet-400" />,
+  success: <CircleCheck size={16} className="text-emerald-400" />,
+  error: <TriangleAlert size={16} className="text-red-400" />,
+  question: <CircleHelp size={16} className="text-violet-400" />,
 };
 
 // Message / question dialog: errors with 7-Zip output, overwrite and "archive exists" questions, confirmations.

@@ -7,18 +7,10 @@ import {
 import { AppSettings, ArchiveFormat, FORMAT_ORDER, Lang, RarStatus } from "./types";
 import { translations } from "./i18n";
 import { invoke, listen } from "./bridge";
+import { temaIzle } from "./tema";
 
 const DEPO = "https://github.com/tarusatolye/sikistirma-yoneticisi";
 const AYAR_LOGO = "/favicon.svg";
-
-// Tema kimliği → kabuğun `.theme-<id>` sınıfı. «Sistem» işletim sisteminin açık/koyu tercihini izler.
-function temaUygula(tema: string) {
-  const kok = document.documentElement;
-  for (const c of Array.from(kok.classList)) if (c.startsWith("theme-")) kok.classList.remove(c);
-  let id = tema;
-  if (tema === "system") id = window.matchMedia("(prefers-color-scheme: light)").matches ? "modern" : "karanlik";
-  kok.classList.add(`theme-${id}`);
-}
 
 export function SettingsPage() {
   const [s, setS] = useState<AppSettings | null>(null);
@@ -42,13 +34,8 @@ export function SettingsPage() {
 
   useEffect(() => {
     if (!s) return;
-    temaUygula(s.theme || "system");
     document.documentElement.lang = s.language;
-    if (s.theme && s.theme !== "system") return;
-    const mq = window.matchMedia("(prefers-color-scheme: light)");
-    const f = () => temaUygula("system");
-    mq.addEventListener("change", f);
-    return () => mq.removeEventListener("change", f);
+    return temaIzle(s.theme || "system");
   }, [s?.theme, s?.language]);
 
   // Anında kayıt: her değişiklik hemen yazılır.

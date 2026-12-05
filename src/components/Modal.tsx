@@ -39,7 +39,7 @@ export const Modal: React.FC<ModalProps> = ({ title, icon, onClose, width = "max
               onClick={onClose}
               className="text-[#8e95a5] hover:text-white p-1 rounded hover:bg-[#343a46] transition-colors"
             >
-              <X size={14} />
+              <X size={16} />
             </button>
           )}
         </div>
@@ -87,7 +87,7 @@ export const Checkbox: React.FC<{ checked: boolean; disabled?: boolean; onChange
       checked={checked && !disabled}
       disabled={disabled}
       onChange={(e) => onChange(e.target.checked)}
-      className="accent-violet-500 w-3.5 h-3.5"
+      className="accent-[var(--accent)] w-4 h-4"
     />
     <span>{label}</span>
   </label>

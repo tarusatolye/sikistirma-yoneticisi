@@ -66,7 +66,7 @@ const EXT_ICONS: [RegExp, React.FC<{ size?: number; className?: string }>][] = [
 ];
 
 function iconFor(node: TreeNode) {
-  if (node.isDir) return <Folder size={16} className="text-[#a78bfa] shrink-0" />;
+  if (node.isDir) return <Folder size={16} className="text-violet-400 shrink-0" />;
   const hit = EXT_ICONS.find(([re]) => re.test(node.name));
   const Icon = hit ? hit[1] : File;
   return <Icon size={16} className="text-[#8e95a5] shrink-0" />;
@@ -205,7 +205,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
       onClick={(e) => e.stopPropagation()}
       className="absolute -left-[3px] top-0 h-full w-[6px] cursor-col-resize z-10 group/handle"
     >
-      <div className="mx-auto h-full w-px bg-[#2d323b] group-hover/handle:bg-[#8b5cf6] group-hover/handle:w-0.5" />
+      <div className="mx-auto h-full w-px bg-[#2d323b] group-hover/handle:bg-violet-500 group-hover/handle:w-0.5" />
     </div>
   );
 
@@ -221,7 +221,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
       >
         {key !== "name" && resizeHandle(key as ColKey)}
         <span className="truncate">{label}</span>
-        {active && (sort.asc ? <ChevronUp size={11} className="ml-0.5 shrink-0" /> : <ChevronDown size={11} className="ml-0.5 shrink-0" />)}
+        {active && (sort.asc ? <ChevronUp size={16} className="ml-0.5 shrink-0" /> : <ChevronDown size={16} className="ml-0.5 shrink-0" />)}
       </div>
     );
   };
@@ -333,7 +333,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
         onContext(action, selectedNodes());
       }}
       className={`w-full text-left px-3 py-1.5 flex items-center space-x-2 disabled:opacity-40 ${
-        danger ? "text-red-400 hover:bg-red-900/50 hover:text-red-200" : "hover:bg-[#352c4d] hover:text-white"
+        danger ? "text-red-400 hover:bg-red-900/50 hover:text-red-200" : "hover:bg-violet-950 hover:text-white"
       }`}
     >
       {icon}
@@ -357,7 +357,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
           title={t.table.up}
           className="p-1 rounded hover:bg-[#343a46] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent"
         >
-          <ArrowUp size={14} />
+          <ArrowUp size={16} />
         </button>
         <span className="truncate font-mono text-[11px]" title={location}>
           {location}
@@ -425,7 +425,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
                     {searchMode && <div className="text-[11px] text-[#8e95a5] truncate">{node.path}</div>}
                   </div>
                 </div>
-                <div className="px-2">{node.encrypted && <Lock size={13} className="text-amber-400" />}</div>
+                <div className="px-2">{node.encrypted && <Lock size={16} className="text-amber-400" />}</div>
                 <div className="px-2 text-right font-mono text-[12px] text-[#c0c5d1] truncate">{formatSize(node.size, lang)}</div>
                 <div className="px-2 text-right font-mono text-[12px] text-[#8e95a5] truncate">{packed > 0 ? formatSize(packed, lang) : "-"}</div>
                 <div className="px-2 text-right font-mono text-[12px] text-[#8e95a5] truncate">
@@ -440,7 +440,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
         {marquee && (
           <div
             data-testid="marquee"
-            className="absolute pointer-events-none z-20 border border-[#8b5cf6] bg-[#8b5cf6]/20 rounded-[2px]"
+            className="absolute pointer-events-none z-20 border border-violet-500 bg-violet-500/20 rounded-[2px]"
             style={{ left: marquee.x1, top: marquee.y1, width: marquee.x2 - marquee.x1, height: marquee.y2 - marquee.y1 }}
           />
         )}
@@ -452,12 +452,12 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
           style={{ left: menu.x, top: menu.y }}
           className="fixed w-56 bg-[#212429] border border-[#373d47] rounded-lg shadow-xl py-1 z-50 text-xs text-[#d6d9e0]"
         >
-          {menuItem(<ExternalLink size={13} />, t.contextMenu.open, "open", false, selected.length !== 1)}
-          {menuItem(<FolderOutput size={13} />, t.contextMenu.extractSelected, "extractTo")}
-          {menuItem(<FolderInput size={13} />, t.contextMenu.extractHere, "extractHere")}
-          {menuItem(<Copy size={13} />, t.contextMenu.copyName, "copyName")}
+          {menuItem(<ExternalLink size={16} />, t.contextMenu.open, "open", false, selected.length !== 1)}
+          {menuItem(<FolderOutput size={16} />, t.contextMenu.extractSelected, "extractTo")}
+          {menuItem(<FolderInput size={16} />, t.contextMenu.extractHere, "extractHere")}
+          {menuItem(<Copy size={16} />, t.contextMenu.copyName, "copyName")}
           <div className="h-px bg-[#323843] my-1" />
-          {menuItem(<Trash2 size={13} />, t.contextMenu.delete, "delete", true, !canModify)}
+          {menuItem(<Trash2 size={16} />, t.contextMenu.delete, "delete", true, !canModify)}
         </div>
       )}
     </div>

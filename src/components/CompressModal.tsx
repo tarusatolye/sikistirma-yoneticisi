@@ -96,7 +96,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
   return (
     <Modal
       title={c.title}
-      icon={<PackagePlus size={14} />}
+      icon={<PackagePlus size={16} />}
       onClose={onCancel}
       width="max-w-2xl"
       footer={
@@ -121,7 +121,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
                 onClick={() => addItems(false)}
                 className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded bg-[#2a2f3a] hover:bg-[#353c4a] text-violet-400 border border-[#3b4352]"
               >
-                <FilePlus2 size={11} />
+                <FilePlus2 size={16} />
                 <span>{c.addFiles}</span>
               </button>
               <button
@@ -129,7 +129,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
                 onClick={() => addItems(true)}
                 className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded bg-[#2a2f3a] hover:bg-[#353c4a] text-violet-400 border border-[#3b4352]"
               >
-                <FolderPlus size={11} />
+                <FolderPlus size={16} />
                 <span>{c.addFolder}</span>
               </button>
             </div>
@@ -142,9 +142,9 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
                 <li key={it} className="group flex items-center justify-between px-3 py-0.5 hover:bg-[#252930]" title={it}>
                   <div className="flex items-center space-x-2 min-w-0">
                     {/\.[^\\/]+$/.test(baseName(it)) ? (
-                      <File size={12} className="text-[#8e95a5] shrink-0" />
+                      <File size={16} className="text-[#8e95a5] shrink-0" />
                     ) : (
-                      <Folder size={12} className="text-[#8e95a5] shrink-0" />
+                      <Folder size={16} className="text-[#8e95a5] shrink-0" />
                     )}
                     <span className="truncate text-[#c0c5d1]">{it}</span>
                   </div>
@@ -153,7 +153,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
                     onClick={() => setItems((prev) => prev.filter((p) => p !== it))}
                     className="tarus-satir-islem p-0.5 text-[#8e95a5] hover:text-red-400"
                   >
-                    <X size={12} />
+                    <X size={16} />
                   </button>
                 </li>
               ))
@@ -215,7 +215,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
                   onClick={() => setShowPw((s) => !s)}
                   className="absolute right-2 top-1.5 text-[#8e95a5] hover:text-white"
                 >
-                  {showPw ? <EyeOff size={14} /> : <Eye size={14} />}
+                  {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
               <input

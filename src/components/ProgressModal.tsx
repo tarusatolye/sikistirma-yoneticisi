@@ -32,7 +32,7 @@ export const ProgressModal: React.FC<{ t: T; state: ProgressState; onCancel: () 
   return (
     <Modal
       title={`${state.title}${stepLabel}`}
-      icon={<Loader2 size={14} className="animate-spin text-violet-400" />}
+      icon={<Loader2 size={16} className="animate-spin text-violet-400" />}
       footer={<Button onClick={onCancel}>{t.progress.cancel}</Button>}
     >
       <div className="space-y-3">
@@ -42,13 +42,13 @@ export const ProgressModal: React.FC<{ t: T; state: ProgressState; onCancel: () 
         <div>
           <div className="w-full bg-[#2d323b] h-2 rounded-full overflow-hidden">
             {pct === null ? (
-              <div className="h-full w-1/3 bg-[#8b5cf6] rounded-full animate-pulse" />
+              <div className="h-full w-1/3 bg-violet-500 rounded-full animate-pulse" />
             ) : (
-              <div className="bg-[#8b5cf6] h-full transition-all duration-300 rounded-full" style={{ width: `${Math.min(100, pct)}%` }} />
+              <div className="bg-violet-500 h-full transition-all duration-300 rounded-full" style={{ width: `${Math.min(100, pct)}%` }} />
             )}
           </div>
           <div className="flex items-center justify-between mt-1.5 font-mono text-[11px] text-[#a0a7b6]">
-            <span className="text-[#a78bfa] font-semibold">{pct === null ? "" : `${pct}%`}</span>
+            <span className="text-violet-400 font-semibold">{pct === null ? "" : `${pct}%`}</span>
             <span>
               {t.progress.elapsed}: {formatDuration(elapsed)} · {t.progress.remaining}: {formatDuration(remaining)}
             </span>
@@ -63,7 +63,7 @@ export const ProgressModal: React.FC<{ t: T; state: ProgressState; onCancel: () 
             onClick={() => setDetails((d) => !d)}
             className="flex items-center space-x-1 text-[11px] text-violet-400 hover:text-violet-300"
           >
-            {details ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+            {details ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
             <span>
               {details ? t.progress.hideDetails : t.progress.details} ({state.files.length})
             </span>

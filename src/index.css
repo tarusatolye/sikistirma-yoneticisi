@@ -1,3 +1,6 @@
+/* Tema token'ları (--accent, --accent-lt …) kabuktan; ana pencere vurgusu aktif temadan gelir. */
+@import "./styles/tarus.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
