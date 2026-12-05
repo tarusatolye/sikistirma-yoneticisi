@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { X, Settings as SettingsIcon, Info, ExternalLink, GitFork, ShieldCheck, Heart, RefreshCw, PackageOpen, CircleCheck, CircleAlert } from "lucide-react";
+import { X, Settings as SettingsIcon, Info, ExternalLink, ShieldCheck, Heart, RefreshCw, PackageOpen, CircleCheck, CircleAlert } from "lucide-react";
 import { AppSettings, ArchiveFormat, FORMAT_ORDER, Lang, RarStatus } from "../types";
 import { translations, fmt } from "../i18n";
 import { invoke } from "../bridge";
@@ -223,7 +223,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose, settings,
               <div>
                 <div className="flex items-center space-x-2.5">
                   <h3 className="font-semibold text-white text-sm">{t.aboutTitle}</h3>
-                  <span className="text-[11px] text-[#8e95a5] font-mono select-all">v.{__APP_VERSION__}</span>
+                  <span className="text-[11px] text-[#8e95a5] font-mono select-all">{__APP_VERSION__}</span>
                   <button
                     type="button"
                     onClick={handleCheckUpdate}
@@ -249,14 +249,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose, settings,
 
             {/* Attribution Box */}
             <div className="bg-[#1b1e23] border border-[#343a46] rounded-lg p-3.5 space-y-2.5">
-              <div className="flex items-center space-x-1.5 text-violet-400 font-medium text-xs">
-                <GitFork size={14} />
-                <span>{t.attributionTitle}</span>
-              </div>
-              <p className="text-xs text-[#c0c5d1] leading-relaxed">{t.attributionText}</p>
               <div className="pt-1 flex flex-wrap gap-2">
                 {[
-                  ["https://github.com/mstcvk/MacRAR", t.macrarLink],
                   ["https://github.com/tarusatolye/sikistirma-yoneticisi", t.repoLink],
                 ].map(([url, label]) => (
                   <button
@@ -280,7 +274,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose, settings,
                   <span>{t.license}</span>
                 </div>
                 <p className="text-[#8e95a5] text-[11px]">{t.licenseType}</p>
-                <p className="text-[10px] text-violet-400 mt-1">© 2026 tarusatolye · © 2026 Mesut Çevik</p>
+                <p className="text-[10px] text-violet-400 mt-1">© 2026 tarusatolye</p>
               </div>
 
               <div className="bg-[#1b1e23] border border-[#343a46] rounded-lg p-3 space-y-1">

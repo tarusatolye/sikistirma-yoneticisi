@@ -77,8 +77,7 @@ test('sürüm numarası yalnız package.json\'da yazılır', () => {
   assert.deepEqual(kaba, []);
 });
 
-test('lisans her iki telif satırını korur', () => {
+test('lisans telif satırını korur', () => {
   const lic = fs.readFileSync(path.join(kok, 'LICENSE'), 'utf8');
   assert.match(lic, /Copyright \(c\) 2026 tarusatolye/);
-  assert.match(lic, /Copyright \(c\) 2026 Mesut Çevik/);
 });

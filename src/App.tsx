@@ -832,7 +832,7 @@ export const App: React.FC = () => {
       {/* Bottom status bar */}
       <footer className="h-7 bg-[#1c1f24] border-t border-[#16181b] px-4 flex items-center justify-between text-xs text-[#8e95a5] shrink-0">
         <div className="flex items-center space-x-2.5 min-w-0">
-          <span className="text-[11px] font-mono text-[#8e95a5] select-all">v.{__APP_VERSION__}</span>
+          <span className="text-[11px] font-mono text-[#8e95a5] select-all">{__APP_VERSION__}</span>
           <div
             className={`w-2 h-2 rounded-full shadow-sm ${env.sevenZipFound ? "bg-emerald-500 shadow-emerald-500/50" : "bg-amber-500 shadow-amber-500/50"}`}
           />
