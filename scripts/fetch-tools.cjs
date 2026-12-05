@@ -1,5 +1,5 @@
 // Downloads the official 7-Zip command-line engine into bin/<platform>/ (bundled through extraResources).
-//   bin/mac/7zz              universal macOS binary from 7z<ver>-mac.tar.xz
+//   bin/mac/7zz              macOS binary from 7z<ver>-mac.tar.xz, thinned to arm64 (the app ships Apple Silicon only)
 //   bin/win/7z.exe, 7z.dll   full 7-Zip (RAR, ISO, CAB... support) from the x64 installer, which is itself a 7z SFX
 // Usage: node scripts/fetch-tools.cjs [--platform mac|win|all] [--force]
 // RARLAB's rar is not downloaded: it may not be redistributed, users install it themselves.
@@ -59,6 +59,12 @@ async function fetchMac() {
     execFileSync('tar', ['-xJf', archive, '-C', tmp]);
     fs.mkdirSync(dir, { recursive: true });
     fs.copyFileSync(path.join(tmp, '7zz'), path.join(dir, '7zz'));
+    // The download is universal (x86_64 + arm64); the app ships arm64 only, so drop the Intel half.
+    if (process.platform === 'darwin') {
+      const thin = path.join(tmp, '7zz-arm64');
+      execFileSync('lipo', [path.join(dir, '7zz'), '-thin', 'arm64', '-output', thin]);
+      fs.copyFileSync(thin, path.join(dir, '7zz'));
+    }
     fs.copyFileSync(path.join(tmp, 'License.txt'), path.join(dir, '7zip-license.txt'));
     fs.chmodSync(path.join(dir, '7zz'), 0o755);
     try { execFileSync('xattr', ['-c', path.join(dir, '7zz')]); } catch {}
