@@ -58,6 +58,9 @@ export interface AppSettings {
   reveal_after_extract: boolean;
   rar_path: string;
   recent: string[];
+  theme: string;
+  start_at_login: boolean;
+  auto_update_check: boolean;
 }
 
 export interface CompressOptions {

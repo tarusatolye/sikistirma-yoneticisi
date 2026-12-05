@@ -25,7 +25,10 @@ let settings = {
   default_level: 3,
   reveal_after_extract: true,
   rar_path: '',
-  recent: []
+  recent: [],
+  theme: 'system',
+  start_at_login: false,
+  auto_update_check: true
 };
 
 if (fs.existsSync(settingsJsonPath)) {
@@ -53,11 +56,61 @@ function addRecent(p) {
 }
 
 let mainWindow = null;
+let settingsWindow = null;
 
 function emit(event, payload) {
   if (mainWindow && !mainWindow.isDestroyed()) {
     mainWindow.webContents.send('app-event', { event, payload });
   }
+}
+
+// Settings and update state go to every window (main + Ayarlar).
+function broadcast(event, payload) {
+  for (const w of BrowserWindow.getAllWindows()) {
+    if (!w.isDestroyed()) w.webContents.send('app-event', { event, payload });
+  }
+}
+
+// Update state shown by the Ayarlar update card (same shape as the kit's GuncellemeDurumu).
+let updateState = { kind: 'idle' };
+let manualCheck = false;
+function setUpdateState(s) {
+  updateState = s;
+  broadcast('update_state', s);
+}
+
+const AYAR_PENCERE = { width: 780, height: 600, minWidth: 680, minHeight: 480 };
+
+function openSettingsWindow() {
+  if (settingsWindow && !settingsWindow.isDestroyed()) {
+    if (settingsWindow.isMinimized()) settingsWindow.restore();
+    settingsWindow.focus();
+    return;
+  }
+  settingsWindow = new BrowserWindow({
+    ...AYAR_PENCERE,
+    resizable: true,
+    title: settings.language === 'en' ? 'Settings' : 'Ayarlar',
+    icon: path.join(__dirname, '..', 'docs', 'icon.png'),
+    backgroundColor: '#050505',
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.cjs'),
+      contextIsolation: true,
+      nodeIntegration: false
+    }
+  });
+  settingsWindow.setMenuBarVisibility(false);
+  settingsWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https:\/\//.test(url)) shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  settingsWindow.webContents.on('will-navigate', (e) => e.preventDefault());
+  const dist = path.join(__dirname, '..', 'dist', 'ayarlar.html');
+  if (fs.existsSync(dist)) settingsWindow.loadFile(dist);
+  else settingsWindow.loadURL('http://localhost:5173/ayarlar.html');
+  settingsWindow.on('closed', () => {
+    settingsWindow = null;
+  });
 }
 
 function focusWindow() {
@@ -201,21 +254,37 @@ ipcMain.handle('invoke', async (e, cmd, args = {}) => {
       return settings;
 
     case 'save_settings': {
+      const before = settings.start_at_login;
       settings = { ...settings, ...(args.newSettings || {}) };
       saveSettingsFile();
+      if (app.isPackaged && settings.start_at_login !== before) {
+        app.setLoginItemSettings({ openAtLogin: Boolean(settings.start_at_login) });
+      }
+      broadcast('settings_changed', settings);
+      if (settingsWindow && !settingsWindow.isDestroyed()) {
+        settingsWindow.setTitle(settings.language === 'en' ? 'Settings' : 'Ayarlar');
+      }
       return settings;
     }
+
+    case 'open_settings':
+      openSettingsWindow();
+      return null;
+
+    case 'get_update_state':
+      return updateState;
 
     case 'get_environment':
       return {
         platform: process.platform,
         sep: path.sep,
         sevenZipFound: fs.existsSync(sz.sevenZipPath()),
-        home: os.homedir()
+        home: os.homedir(),
+        settingsPath: settingsJsonPath
       };
 
     case 'open_archive_dialog': {
-      const r = await dialog.showOpenDialog(mainWindow, {
+      const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender) || mainWindow, {
         properties: ['openFile'],
         filters: [
           { name: args.filterName || 'Archives', extensions: ['rar', 'zip', '7z', 'tar', 'gz', 'tgz', 'bz2', 'xz', 'zst', 'cab', 'iso', '001', '*'] }
@@ -228,12 +297,12 @@ ipcMain.handle('invoke', async (e, cmd, args = {}) => {
       // Windows and Linux cannot pick files and folders in the same dialog.
       const props = ['multiSelections', args.folders ? 'openDirectory' : 'openFile'];
       if (process.platform === 'darwin') props.push('openFile', 'openDirectory');
-      const r = await dialog.showOpenDialog(mainWindow, { properties: props, defaultPath: args.defaultPath });
+      const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender) || mainWindow, { properties: props, defaultPath: args.defaultPath });
       return r.canceled ? [] : r.filePaths;
     }
 
     case 'choose_folder': {
-      const r = await dialog.showOpenDialog(mainWindow, {
+      const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender) || mainWindow, {
         properties: ['openDirectory', 'createDirectory'],
         defaultPath: args.defaultPath
       });
@@ -373,7 +442,7 @@ ipcMain.handle('invoke', async (e, cmd, args = {}) => {
 
     case 'choose_rar': {
       const props = process.platform === 'darwin' ? ['openFile', 'openDirectory'] : ['openFile'];
-      const r = await dialog.showOpenDialog(mainWindow, {
+      const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender) || mainWindow, {
         properties: props,
         defaultPath: process.platform === 'win32' ? 'C:\\Program Files\\WinRAR' : app.getPath('downloads'),
         filters: process.platform === 'win32' ? [{ name: 'Rar.exe', extensions: ['exe'] }] : undefined
@@ -393,12 +462,16 @@ ipcMain.handle('invoke', async (e, cmd, args = {}) => {
 
     case 'check_for_updates': {
       if (!app.isPackaged) {
+        setUpdateState({ kind: 'error', message: 'dev_mode' });
         return { status: 'dev_mode' };
       }
+      manualCheck = true;
       try {
-        const res = await autoUpdater.checkForUpdates();
-        return { status: 'checked', updateInfo: res ? res.updateInfo : null };
+        await autoUpdater.checkForUpdates();
+        return { status: 'checked' };
       } catch (err) {
+        manualCheck = false;
+        setUpdateState({ kind: 'error', message: err ? err.message : String(err) });
         return { status: 'error', error: err ? err.message : String(err) };
       }
     }
@@ -410,6 +483,7 @@ ipcMain.handle('invoke', async (e, cmd, args = {}) => {
       } catch (err) {
         installingUpdate = false;
         emit('update_error', { message: err ? err.message : String(err) });
+        setUpdateState({ kind: 'error', message: err ? err.message : String(err) });
         return null;
       }
       // Squirrel.Mac bazen hata vermeden kurulumu yapmaz (ör. imza geçersizse);
@@ -509,7 +583,19 @@ let updateDownloaded = false;
 autoUpdater.autoDownload = true;
 autoUpdater.autoInstallOnAppQuit = true;
 
+autoUpdater.on('checking-for-update', () => setUpdateState({ kind: 'checking' }));
+autoUpdater.on('update-available', (info) => setUpdateState({ kind: 'downloading', version: info.version, percent: null }));
+autoUpdater.on('update-not-available', () => {
+  manualCheck = false;
+  setUpdateState({ kind: 'none' });
+});
+autoUpdater.on('download-progress', (p) => {
+  const v = updateState.version || '';
+  setUpdateState({ kind: 'downloading', version: v, percent: Math.round(p.percent) });
+});
 autoUpdater.on('update-downloaded', (info) => {
+  manualCheck = false;
+  setUpdateState({ kind: 'ready', version: info.version });
   emit('update_downloaded', { version: info.version });
 });
 
@@ -519,6 +605,10 @@ autoUpdater.on('update-downloaded', () => {
 
 autoUpdater.on('error', (err) => {
   console.log('autoUpdater error:', err ? err.message : err);
+  // Background check errors (e.g. offline) stay silent in the card; a manual check or a pending install shows them.
+  if (installingUpdate || updateDownloaded || manualCheck) setUpdateState({ kind: 'error', message: err ? err.message : 'error' });
+  else if (updateState.kind === 'checking') setUpdateState({ kind: 'idle' });
+  manualCheck = false;
   // Arka plandaki denetim hataları (ör. çevrimdışı) sessiz kalır; yalnız
   // indirilmiş güncelleme kurulurken ya da kurulmayı beklerken bildirilir.
   if (installingUpdate || updateDownloaded) {
@@ -533,9 +623,10 @@ app.whenReady().then(() => {
 
   if (app.isPackaged) {
     setTimeout(() => {
-      autoUpdater.checkForUpdates().catch((e) => console.log('Auto-update check on launch error:', e));
+      if (settings.auto_update_check !== false) autoUpdater.checkForUpdates().catch((e) => console.log('Auto-update check on launch error:', e));
     }, 5000);
     setInterval(() => {
+      if (settings.auto_update_check === false) return;
       autoUpdater.checkForUpdates().catch((e) => console.log('Hourly update check error:', e));
     }, 60 * 60 * 1000);
   }

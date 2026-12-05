@@ -5,11 +5,19 @@ const path = require('path');
 
 const kok = path.join(__dirname, '..');
 
+// Kabuktan birebir kopyalanan dosyalar (§3A kopya kuralı): elle değiştirilmez, uygulama kurallarıyla taranmaz.
+const KIT_KOPYALARI = [
+  path.join('src', 'components', 'ayarlar') + path.sep,
+  path.join('src', 'components', 'ui', 'Combobox.tsx'),
+  path.join('src', 'utils', 'turkce.ts'),
+];
+const kitMi = (p) => KIT_KOPYALARI.some((k) => path.relative(kok, p).startsWith(k));
+
 function kaynaklar(dir, desen = /\.tsx?$/) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) return kaynaklar(p, desen);
-    return desen.test(e.name) ? [p] : [];
+    return desen.test(e.name) && !kitMi(p) ? [p] : [];
   });
 }
 
@@ -50,7 +58,7 @@ test('arayüzde "tarus" yazmaz; başlık ve ikon seti yerinde', () => {
   assert.match(html, /<title>Sıkıştırma Yöneticisi<\/title>/);
   const kaba = [];
   for (const f of [...kaynaklar(path.join(kok, 'src')), path.join(kok, 'index.html')]) {
-    const s = fs.readFileSync(f, 'utf8').replace(/tarusatolye|tarus-satir-islem/g, ''); // org name and the shared CSS class are not UI text
+    const s = fs.readFileSync(f, 'utf8').replace(/tarusatolye|tarus(?:-[\w-]+|\.css)/g, ''); // org name and shared CSS class/file names (tarus-*) are not UI text
     if (/\btarus\b/i.test(s)) kaba.push(f);
   }
   assert.deepEqual(kaba, []);
@@ -80,4 +88,47 @@ test('sürüm numarası yalnız package.json\'da yazılır', () => {
 test('lisans telif satırını korur', () => {
   const lic = fs.readFileSync(path.join(kok, 'LICENSE'), 'utf8');
   assert.match(lic, /Copyright \(c\) 2026 tarusatolye/);
+});
+
+test('Ayarlar: modal yok, kit sayfası ayrı pencerede, anında kayıt', () => {
+  assert.ok(!fs.existsSync(path.join(kok, 'src', 'components', 'SettingsModal.tsx')), 'SettingsModal kaldırılmalı');
+  const sayfa = fs.readFileSync(path.join(kok, 'src', 'SettingsPage.tsx'), 'utf8');
+  assert.match(sayfa, /<AyarlarSayfasi/);
+  assert.match(sayfa, /<TemaBolumu/);
+  assert.match(sayfa, /<GenelBolumu/);
+  assert.match(sayfa, /<HakkindaBolumu/);
+  assert.match(sayfa, /<GuncellemeKarti/);
+  assert.match(sayfa, /tur: "sikistirma"/);
+  assert.doesNotMatch(sayfa, /<button|<select|className="[^"]*\b(bg|px|py|text)-/, 'Tailwind düğme/select yok');
+  assert.doesNotMatch(sayfa, /onSave|Kaydet|Vazgeç|\.save\b|\.cancel\b/);
+  const html = fs.readFileSync(path.join(kok, 'ayarlar.html'), 'utf8');
+  assert.match(html, /ayarlar-main\.tsx/);
+  const giris = fs.readFileSync(path.join(kok, 'src', 'ayarlar-kabuk.css'), 'utf8');
+  assert.ok(giris.indexOf('tarus-masaustu-ayarlar.css') < giris.indexOf('./ayarlar.css"'), 'kit CSS uygulama CSS\'inden önce');
+  const main = fs.readFileSync(path.join(kok, 'electron', 'main.cjs'), 'utf8');
+  assert.match(main, /AYAR_PENCERE = \{ width: 780, height: 600, minWidth: 680, minHeight: 480 \}/);
+});
+
+test('Hakkında: «v»siz sürüm, MacRAR/Mesut atfı yok', () => {
+  const kaynak = [path.join(kok, 'src', 'SettingsPage.tsx'), path.join(kok, 'src', 'i18n.ts')]
+    .map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+  assert.doesNotMatch(kaynak, /MacRAR|Mesut/i);
+});
+
+test('kit dosyaları kabuktaki kaynakla birebir aynı', (t) => {
+  const kabuk = path.join(kok, '..', '..', '_ozluk', 'ozluk', 'tarus-kabuk');
+  if (!fs.existsSync(kabuk)) return t.skip('kabuk bu makinede yok');
+  const ciftler = [];
+  const kit = path.join(kabuk, 'masaustu', 'ayarlar');
+  for (const f of fs.readdirSync(kit)) {
+    if (f === 'README.md') continue;
+    ciftler.push([path.join(kit, f), path.join(kok, 'src', f.endsWith('.css') ? 'styles' : path.join('components', 'ayarlar'), f)]);
+  }
+  ciftler.push([path.join(kabuk, 'web', 'components', 'ui', 'Combobox.tsx'), path.join(kok, 'src', 'components', 'ui', 'Combobox.tsx')]);
+  ciftler.push([path.join(kabuk, 'web', 'utils', 'turkce.ts'), path.join(kok, 'src', 'utils', 'turkce.ts')]);
+  for (const f of ['tarus-taban', 'tarus', 'tarus-bilesen', 'tarus-tema-yamasi', 'tarus-atomik']) {
+    ciftler.push([path.join(kabuk, 'web', 'css', f + '.css'), path.join(kok, 'src', 'styles', f + '.css')]);
+  }
+  const farkli = ciftler.filter(([a, b]) => !fs.existsSync(b) || !fs.readFileSync(a).equals(fs.readFileSync(b))).map(([, b]) => b);
+  assert.deepEqual(farkli, []);
 });

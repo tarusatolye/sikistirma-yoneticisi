@@ -30,7 +30,6 @@ import { ProgressModal, ProgressState } from "./components/ProgressModal";
 import { CompressModal } from "./components/CompressModal";
 import { InfoModal } from "./components/InfoModal";
 import { RarModal } from "./components/RarModal";
-import { SettingsModal } from "./components/SettingsModal";
 
 type JobOutcome = JobResult | { error: string };
 
@@ -51,6 +50,9 @@ export const App: React.FC = () => {
     reveal_after_extract: true,
     rar_path: "",
     recent: [],
+    theme: "system",
+    start_at_login: false,
+    auto_update_check: true,
   });
   const [env, setEnv] = useState<{ platform: string; sevenZipFound: boolean }>({ platform: "", sevenZipFound: true });
   const lang = settings.language || "tr";
@@ -70,7 +72,6 @@ export const App: React.FC = () => {
   const [rarReq, setRarReq] = useState<{ resolve: (installed: boolean) => void; page: string } | null>(null);
   const [compressItems, setCompressItems] = useState<string[] | null>(null);
   const [infoOpen, setInfoOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [progress, setProgress] = useState<(ProgressState & { id: number }) | null>(null);
   const [updateVersion, setUpdateVersion] = useState<string | null>(null);
   const [updateError, setUpdateError] = useState<string | null>(null);
@@ -156,11 +157,16 @@ export const App: React.FC = () => {
       }
       setProgress((p) => (p && p.id === e.id ? null : p));
     });
+    const offSettings = listen<AppSettings>("settings_changed", (st) => {
+      setSettings(st);
+      invoke<RarStatus>("rar_status").then((r) => setRarAvailable(r.available));
+    });
     const offUpdate = listen<{ version: string }>("update_downloaded", (e) => setUpdateVersion(e?.version || "?"));
     const offUpdateError = listen<{ message: string }>("update_error", (e) => setUpdateError(e?.message || "?"));
     return () => {
       offProgress();
       offDone();
+      offSettings();
       offUpdate();
       offUpdateError();
     };
@@ -546,7 +552,7 @@ export const App: React.FC = () => {
     return off;
   }, []);
 
-  const busy = Boolean(progress || choice || pwReq || rarReq || compressItems || infoOpen || settingsOpen);
+  const busy = Boolean(progress || choice || pwReq || rarReq || compressItems || infoOpen);
 
   const onDrop = (e: React.DragEvent) => {
     e.preventDefault();
@@ -737,7 +743,7 @@ export const App: React.FC = () => {
 
           <div className="w-px h-4 bg-[#3d4452] mx-1" />
 
-          {toolButton(<SettingsIcon size={15} />, t.toolbar.settings, () => setSettingsOpen(true))}
+          {toolButton(<SettingsIcon size={15} />, t.toolbar.settings, () => invoke("open_settings"))}
         </div>
 
         <div className="flex items-center space-x-2 w-56 justify-end">
@@ -888,19 +894,6 @@ export const App: React.FC = () => {
         />
       )}
       {infoOpen && archive && <InfoModal t={t} lang={lang} info={archive.info} onClose={() => setInfoOpen(false)} />}
-      {settingsOpen && (
-        <SettingsModal
-          lang={lang}
-          settings={settings}
-          onClose={() => {
-            setSettingsOpen(false);
-            refreshSettings();
-          }}
-          onSave={async (s) => {
-            setSettings(await invoke<AppSettings>("save_settings", { newSettings: s }));
-          }}
-        />
-      )}
       {progress && <ProgressModal t={t} state={progress} onCancel={cancelJob} />}
       {rarReq && (
         <RarModal

@@ -1,0 +1,14 @@
+/* Ayarlar penceresinin CSS girişi. Yükleme sırası (standart §3A): kabuk CSS → kit CSS → uygulamaya özgü.
+   Kabuk dosyaları `@layer base/components/utilities` kullandığı için Tailwind v3 aynı dosyada `@tailwind` ister;
+   bu yüzden hepsi tek girişte birleşir. Ana pencere (Tailwind arayüzü) bu dosyayı yüklemez. */
+@import "./styles/tarus-taban.css";
+@import "./styles/tarus.css";
+@import "./styles/tarus-bilesen.css";
+@import "./styles/tarus-tema-yamasi.css";
+@import "./styles/tarus-atomik.css";
+@import "./styles/tarus-masaustu-ayarlar.css";
+@import "./ayarlar.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
