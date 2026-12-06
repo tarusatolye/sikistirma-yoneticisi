@@ -729,7 +729,6 @@ export const App: React.FC = () => {
   const durum = (
     <div className="flex w-full items-center justify-between min-w-0">
       <div className="flex items-center gap-2.5 min-w-0">
-        <span className="font-mono select-all">{__APP_VERSION__}</span>
         <span className={`w-2 h-2 rounded-full ${env.sevenZipFound ? "bg-[var(--success)]" : "bg-[var(--warning)]"}`} />
         <span>{env.sevenZipFound ? t.statusBar.engineReady : t.statusBar.engineMissing}</span>
         {archive && (
@@ -803,6 +802,8 @@ export const App: React.FC = () => {
             <YanMenu dil={lang} ogeler={[]} aktif={view === "archive" ? "" : view} onSec={(id) => setView(id === YAN_HAKKINDA ? "hakkinda" : id === YAN_AYARLAR ? "ayarlar" : "archive")} />
           </div>
         }
+        surum={__APP_VERSION__}
+        onBaglanti={(url) => invoke("open_external", { url })}
         durum={durum}
       >
         {view !== "archive" ? (
