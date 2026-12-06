@@ -26,7 +26,7 @@ export const Modal: React.FC<ModalProps> = ({ title, icon, onClose, width = "max
       <div
         role="dialog"
         aria-modal="true"
-        className={`bg-[#24272d] border border-[#3b424e] rounded-xl w-full ${width} shadow-2xl overflow-hidden text-[#d4d8e2] text-xs font-sans`}
+        className={`bg-[#24272d] border border-[#3b424e] rounded-xl w-full ${width} shadow-2xl overflow-hidden text-[#d4d8e2] text-fs-sm font-sans`}
       >
         <div className="h-10 px-4 bg-[#1e2126] border-b border-[#323843] flex items-center justify-between select-none">
           <div className="flex items-center space-x-2 min-w-0">
@@ -68,12 +68,12 @@ export const Button: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { 
   <button
     type="button"
     {...props}
-    className={`px-3.5 py-1 rounded border text-xs transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${KIND_CLASSES[kind]} ${className}`}
+    className={`px-3.5 py-1 rounded border text-fs-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${KIND_CLASSES[kind]} ${className}`}
   />
 );
 
 export const inputClass =
-  "w-full bg-[#181a1e] border border-[#343a46] rounded-md px-3 py-1.5 text-xs text-white placeholder-[#6f7787] focus:outline-none focus:border-violet-500 transition-colors disabled:opacity-40";
+  "w-full bg-[#181a1e] border border-[#343a46] rounded-md px-3 py-1.5 text-fs-sm text-white placeholder-[#6f7787] focus:outline-none focus:border-violet-500 transition-colors disabled:opacity-40";
 
 export const Checkbox: React.FC<{ checked: boolean; disabled?: boolean; onChange: (v: boolean) => void; label: string }> = ({
   checked,

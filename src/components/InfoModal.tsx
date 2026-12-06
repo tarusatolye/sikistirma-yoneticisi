@@ -36,7 +36,7 @@ export const InfoModal: React.FC<{ t: T; lang: Lang; info: ArchiveInfo; onClose:
         {rows.map(([k, v]) => (
           <React.Fragment key={k}>
             <dt className="text-[#8e95a5]">{k}</dt>
-            <dd className="text-white font-mono text-[11px] break-all select-text">{v}</dd>
+            <dd className="text-white font-mono text-fs-xs break-all select-text">{v}</dd>
           </React.Fragment>
         ))}
       </dl>

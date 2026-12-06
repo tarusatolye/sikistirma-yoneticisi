@@ -119,7 +119,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
               <button
                 type="button"
                 onClick={() => addItems(false)}
-                className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded bg-[#2a2f3a] hover:bg-[#353c4a] text-violet-400 border border-[#3b4352]"
+                className="flex items-center space-x-1 text-fs-xs px-2 py-0.5 rounded bg-[#2a2f3a] hover:bg-[#353c4a] text-violet-400 border border-[#3b4352]"
               >
                 <FilePlus2 size={16} />
                 <span>{c.addFiles}</span>
@@ -127,7 +127,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
               <button
                 type="button"
                 onClick={() => addItems(true)}
-                className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded bg-[#2a2f3a] hover:bg-[#353c4a] text-violet-400 border border-[#3b4352]"
+                className="flex items-center space-x-1 text-fs-xs px-2 py-0.5 rounded bg-[#2a2f3a] hover:bg-[#353c4a] text-violet-400 border border-[#3b4352]"
               >
                 <FolderPlus size={16} />
                 <span>{c.addFolder}</span>
@@ -136,7 +136,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
           </div>
           <ul className="h-24 overflow-y-auto bg-[#181a1e] border border-[#343a46] rounded-md py-1">
             {items.length === 0 ? (
-              <li className="px-3 py-2 text-[11px] text-[#6e7687]">{c.noItems}</li>
+              <li className="px-3 py-2 text-fs-xs text-[#6e7687]">{c.noItems}</li>
             ) : (
               items.map((it) => (
                 <li key={it} className="group flex items-center justify-between px-3 py-0.5 hover:bg-[#252930]" title={it}>
@@ -195,7 +195,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
             <Combobox ariaLabel={c.level} value={level} onChange={setLevel} options={c.levels.map((l, i) => ({ value: i, label: l }))} />
           </div>
         </div>
-        <p className="text-[11px] text-[#8e95a5] -mt-2">{hint}</p>
+        <p className="text-fs-xs text-[#8e95a5] -mt-2">{hint}</p>
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
@@ -226,7 +226,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
                 onChange={(e) => setPassword2(e.target.value)}
                 className={`${inputClass} font-mono ${pwMismatch && password2 ? "border-red-500" : ""}`}
               />
-              {pwMismatch && password2 && <p className="text-[11px] text-red-400">{c.passwordMismatch}</p>}
+              {pwMismatch && password2 && <p className="text-fs-xs text-red-400">{c.passwordMismatch}</p>}
             </div>
             <Checkbox checked={encryptNames} disabled={!caps.encryptNames || !password} onChange={setEncryptNames} label={c.encryptNames} />
           </div>

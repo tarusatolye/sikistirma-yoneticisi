@@ -479,10 +479,11 @@ function createWindow() {
   buildMenu();
 
   mainWindow = new BrowserWindow({
-    width: 1100,
-    height: 680,
-    minWidth: 820,
+    width: 780,
+    height: 600,
+    minWidth: 680,
     minHeight: 480,
+    center: true,
     title: 'Sıkıştırma Yöneticisi',
     icon: path.join(__dirname, '..', 'docs', 'icon.png'),
     backgroundColor: '#181a1e',

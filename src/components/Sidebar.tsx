@@ -88,11 +88,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <div className="flex flex-col select-none text-[var(--text)] text-[13px]">
-      <div className="px-1 pb-2 text-xs font-medium text-[var(--muted)]">{t.sidebar.folders}</div>
+    <div className="flex flex-col select-none text-[var(--text)] text-fs-md">
+      <div className="px-1 pb-2 text-fs-sm font-medium text-[var(--muted)]">{t.sidebar.folders}</div>
 
       <div className="space-y-0.5">
-        {root ? renderNode(root, 0) : <div className="px-2.5 py-1.5 text-xs text-[#6e7687]">{t.sidebar.noArchive}</div>}
+        {root ? renderNode(root, 0) : <div className="px-2.5 py-1.5 text-fs-sm text-[#6e7687]">{t.sidebar.noArchive}</div>}
 
         {recent.length > 0 && (
           <>
@@ -103,7 +103,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button onClick={() => setRecentOpen((o) => !o)} className="flex items-center space-x-1.5 hover:text-white">
                 {recentOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                 <History size={16} />
-                <span className="text-xs">{t.sidebar.recent}</span>
+                <span className="text-fs-sm">{t.sidebar.recent}</span>
               </button>
               <button title={t.sidebar.clearRecent} aria-label={t.sidebar.clearRecent} onClick={onClearRecent} className="tarus-satir-islem p-0.5 hover:text-red-400 rounded">
                 <Trash2 size={16} />
@@ -120,7 +120,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   }`}
                 >
                   <FileArchive size={16} className="text-[#8e95a5] shrink-0" />
-                  <span className="truncate text-xs">{baseName(p)}</span>
+                  <span className="truncate text-fs-sm">{baseName(p)}</span>
                 </div>
               ))}
           </>

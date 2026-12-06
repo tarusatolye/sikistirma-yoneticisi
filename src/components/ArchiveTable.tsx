@@ -32,6 +32,8 @@ const FIXED: ColKey[] = ["encrypted", "size", "packed", "ratio", "mtime", "crc"]
 const DEFAULT_WIDTHS: Record<ColKey, number> = { encrypted: 62, size: 96, packed: 96, ratio: 62, mtime: 136, crc: 88 };
 const MIN_WIDTHS: Record<ColKey, number> = { encrypted: 44, size: 64, packed: 64, ratio: 48, mtime: 90, crc: 60 };
 const NAME_MIN_WIDTH = 200;
+// Dar pencerede (780 px) sütunlar öncelik sırasıyla gizlenir; ad sütunu en az NAME_MIN_WIDTH kalır.
+const COL_PRIORITY: ColKey[] = ["size", "mtime", "encrypted", "ratio", "packed", "crc"];
 const WIDTHS_KEY = "sy-column-widths";
 const SORT_KEY = "sy-sort";
 
@@ -138,7 +140,25 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
     };
   }, []);
 
-  const gridTemplateColumns = `minmax(${NAME_MIN_WIDTH}px, 1fr) ${FIXED.map((k) => `${widths[k]}px`).join(" ")}`;
+  const [tableW, setTableW] = useState(0);
+  useEffect(() => {
+    const el = tableRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setTableW(el.clientWidth));
+    ro.observe(el);
+    setTableW(el.clientWidth);
+    return () => ro.disconnect();
+  }, []);
+  const cols = useMemo<ColKey[]>(() => {
+    if (!tableW) return FIXED;
+    let room = tableW - 32 - NAME_MIN_WIDTH;
+    const keep = new Set<ColKey>();
+    for (const k of COL_PRIORITY) {
+      if (widths[k] <= room) { keep.add(k); room -= widths[k]; }
+    }
+    return FIXED.filter((k) => keep.has(k));
+  }, [tableW, widths]);
+  const gridTemplateColumns = `minmax(${NAME_MIN_WIDTH}px, 1fr) ${cols.map((k) => `${widths[k]}px`).join(" ")}`;
 
   // Folders first, then by the chosen column.
   const sorted = useMemo(() => {
@@ -169,10 +189,10 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
     e.stopPropagation();
     const startX = e.clientX;
     const start = { ...widths };
-    const idx = FIXED.indexOf(column);
-    const left: ColKey | null = idx > 0 ? FIXED[idx - 1] : null;
+    const idx = cols.indexOf(column);
+    const left: ColKey | null = idx > 0 ? cols[idx - 1] : null;
     const tableWidth = tableRef.current?.clientWidth ?? Infinity;
-    const fixedTotal = FIXED.reduce((a, k) => a + start[k], 0);
+    const fixedTotal = cols.reduce((a, k) => a + start[k], 0);
     const onMove = (ev: PointerEvent) => {
       let dx = ev.clientX - startX;
       dx = Math.min(dx, start[column] - MIN_WIDTHS[column]);
@@ -344,13 +364,13 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
   return (
     <div
       ref={tableRef}
-      className="flex-1 flex flex-col overflow-hidden bg-[#181a1e] select-none text-[#d6d9e0] text-[13px] relative"
+      className="flex-1 flex flex-col overflow-hidden bg-[#181a1e] select-none text-[#d6d9e0] text-fs-md relative"
       onContextMenu={(e) => {
         if ((e.target as HTMLElement).tagName !== "INPUT") e.preventDefault();
       }}
     >
       {/* Location bar */}
-      <div className="h-8 bg-[#1c1f24] border-b border-[#2d323b] px-3 flex items-center space-x-2 text-xs text-[#a0a7b6]">
+      <div className="h-8 bg-[#1c1f24] border-b border-[#2d323b] px-3 flex items-center space-x-2 text-fs-sm text-[#a0a7b6]">
         <button
           onClick={onUp}
           disabled={!canGoUp}
@@ -359,20 +379,20 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
         >
           <ArrowUp size={16} />
         </button>
-        <span className="truncate font-mono text-[11px]" title={location}>
+        <span className="truncate font-mono text-fs-xs" title={location}>
           {location}
         </span>
       </div>
 
       {/* Table Header */}
-      <div className="h-7 bg-[#212429] border-b border-[#2d323b] grid text-[#8e95a5] text-xs font-medium px-4 items-center" style={{ gridTemplateColumns }}>
+      <div className="h-7 bg-[#212429] border-b border-[#2d323b] grid text-[#8e95a5] text-fs-sm font-medium px-4 items-center" style={{ gridTemplateColumns }}>
         {header("name", t.table.name)}
-        {header("encrypted", t.table.encrypted)}
-        {header("size", t.table.size, "right")}
-        {header("packed", t.table.packed, "right")}
-        {header("ratio", t.table.ratio, "right")}
-        {header("mtime", t.table.modified)}
-        {header("crc", t.table.crc)}
+        {cols.includes("encrypted") && header("encrypted", t.table.encrypted)}
+        {cols.includes("size") && header("size", t.table.size, "right")}
+        {cols.includes("packed") && header("packed", t.table.packed, "right")}
+        {cols.includes("ratio") && header("ratio", t.table.ratio, "right")}
+        {cols.includes("mtime") && header("mtime", t.table.modified)}
+        {cols.includes("crc") && header("crc", t.table.crc)}
       </div>
 
       {/* Table Body */}
@@ -388,7 +408,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
         {sorted.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-[#6e7687] text-center p-8 space-y-3">
             <PackageOpen size={36} className="opacity-40" />
-            <p className="text-sm">{searchMode ? t.table.noResults : t.table.emptyFolder}</p>
+            <p className="text-fs-md">{searchMode ? t.table.noResults : t.table.emptyFolder}</p>
           </div>
         ) : (
           sorted.map((node, index) => {
@@ -421,18 +441,18 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
                 <div className="flex items-center space-x-2.5 pr-2 min-w-0">
                   {iconFor(node)}
                   <div className="min-w-0">
-                    <div className="truncate text-[13px]">{node.name}</div>
-                    {searchMode && <div className="text-[11px] text-[#8e95a5] truncate">{node.path}</div>}
+                    <div className="truncate text-fs-md">{node.name}</div>
+                    {searchMode && <div className="text-fs-xs text-[#8e95a5] truncate">{node.path}</div>}
                   </div>
                 </div>
-                <div className="px-2">{node.encrypted && <Lock size={16} className="text-amber-400" />}</div>
-                <div className="px-2 text-right font-mono text-[12px] text-[#c0c5d1] truncate">{formatSize(node.size, lang)}</div>
-                <div className="px-2 text-right font-mono text-[12px] text-[#8e95a5] truncate">{packed > 0 ? formatSize(packed, lang) : "-"}</div>
-                <div className="px-2 text-right font-mono text-[12px] text-[#8e95a5] truncate">
+                {cols.includes("encrypted") && <div className="px-2">{node.encrypted && <Lock size={16} className="text-amber-400" />}</div>}
+                {cols.includes("size") && <div className="px-2 text-right font-mono text-fs-sm text-[#c0c5d1] truncate">{formatSize(node.size, lang)}</div>}
+                {cols.includes("packed") && <div className="px-2 text-right font-mono text-fs-sm text-[#8e95a5] truncate">{packed > 0 ? formatSize(packed, lang) : "-"}</div>}
+                {cols.includes("ratio") && <div className="px-2 text-right font-mono text-fs-sm text-[#8e95a5] truncate">
                   {node.size > 0 && packed > 0 ? `${Math.round((packed * 100) / node.size)}%` : "-"}
-                </div>
-                <div className="px-2 font-mono text-[12px] text-[#a0a7b6] truncate">{formatDate(node.mtime, lang)}</div>
-                <div className="px-2 font-mono text-[11px] text-[#8e95a5] truncate">{node.crc}</div>
+                </div>}
+                {cols.includes("mtime") && <div className="px-2 font-mono text-fs-sm text-[#a0a7b6] truncate">{formatDate(node.mtime, lang)}</div>}
+                {cols.includes("crc") && <div className="px-2 font-mono text-fs-xs text-[#8e95a5] truncate">{node.crc}</div>}
               </div>
             );
           })
@@ -450,7 +470,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
         <div
           ref={menuRef}
           style={{ left: menu.x, top: menu.y }}
-          className="fixed w-56 bg-[#212429] border border-[#373d47] rounded-lg shadow-xl py-1 z-50 text-xs text-[#d6d9e0]"
+          className="fixed w-56 bg-[#212429] border border-[#373d47] rounded-lg shadow-xl py-1 z-50 text-fs-sm text-[#d6d9e0]"
         >
           {menuItem(<ExternalLink size={16} />, t.contextMenu.open, "open", false, selected.length !== 1)}
           {menuItem(<FolderOutput size={16} />, t.contextMenu.extractSelected, "extractTo")}

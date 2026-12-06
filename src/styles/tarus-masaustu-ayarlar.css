@@ -93,7 +93,7 @@
 .tarus-ayar-satir-denetim { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-2); flex-shrink: 0; min-width: 0; }
 .tarus-ayar-satir-deger { font-size: var(--fs-sm); color: var(--muted); text-align: right; overflow-wrap: anywhere; }
 .tarus-ayar-mono { font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace; }
-.tarus-ayar-baglanti { color: var(--accent); text-decoration: none; cursor: pointer; }
+.tarus-ayar-baglanti { color: var(--accent-lt, var(--accent)); text-decoration: none; cursor: pointer; }
 .tarus-ayar-baglanti:hover { text-decoration: underline; }
 
 /* ---- Düğme: tek boyut ---- */

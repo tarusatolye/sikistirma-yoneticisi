@@ -42,9 +42,9 @@ export const ChoiceModal: React.FC<{ t: T; req: ChoiceRequest; onChoose: (value:
       ))}
     >
       <div className="space-y-3">
-        {req.text && <p className="text-xs text-[#c0c5d1] leading-relaxed whitespace-pre-line select-text">{req.text}</p>}
+        {req.text && <p className="text-fs-sm text-[#c0c5d1] leading-relaxed whitespace-pre-line select-text">{req.text}</p>}
         {req.items && req.items.length > 0 && (
-          <ul className="max-h-32 overflow-y-auto bg-[#1b1e23] border border-[#343a46] rounded-md px-3 py-2 space-y-0.5 font-mono text-[11px] text-[#c0c5d1]">
+          <ul className="max-h-32 overflow-y-auto bg-[#1b1e23] border border-[#343a46] rounded-md px-3 py-2 space-y-0.5 font-mono text-fs-xs text-[#c0c5d1]">
             {req.items.slice(0, 200).map((it) => (
               <li key={it} className="truncate">
                 {it}
@@ -54,11 +54,11 @@ export const ChoiceModal: React.FC<{ t: T; req: ChoiceRequest; onChoose: (value:
         )}
         {req.details && (
           <div>
-            <button type="button" onClick={() => setShowDetails((s) => !s)} className="text-[11px] text-violet-400 hover:text-violet-300">
+            <button type="button" onClick={() => setShowDetails((s) => !s)} className="text-fs-xs text-violet-400 hover:text-violet-300">
               {showDetails ? t.result.hideDetails : t.result.showDetails}
             </button>
             {showDetails && (
-              <pre className="mt-2 max-h-48 overflow-auto bg-[#15171b] border border-[#2c313a] rounded-md p-2 text-[10px] text-[#8e95a5] whitespace-pre-wrap select-text">
+              <pre className="mt-2 max-h-48 overflow-auto bg-[#15171b] border border-[#2c313a] rounded-md p-2 text-fs-tiny text-[#8e95a5] whitespace-pre-wrap select-text">
                 {req.details}
               </pre>
             )}

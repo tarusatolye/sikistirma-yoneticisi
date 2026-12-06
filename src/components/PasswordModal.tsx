@@ -36,7 +36,7 @@ export const PasswordModal: React.FC<PasswordModalProps> = ({ t, archiveName, wr
         }}
         className="space-y-3"
       >
-        <p className={`text-xs leading-relaxed ${wrong ? "text-red-400" : "text-[#c0c5d1]"}`}>
+        <p className={`text-fs-sm leading-relaxed ${wrong ? "text-red-400" : "text-[#c0c5d1]"}`}>
           {wrong ? p.wrong : fmt(p.prompt, { name: archiveName })}
         </p>
         <div className="relative">

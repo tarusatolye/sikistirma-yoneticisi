@@ -43,7 +43,7 @@ export const RarModal: React.FC<{ t: T; platform: string; downloadPage: string; 
         </>
       }
     >
-      <div className="space-y-3 text-xs text-[#c0c5d1] leading-relaxed">
+      <div className="space-y-3 text-fs-sm text-[#c0c5d1] leading-relaxed">
         <p>{win ? r.textWin : r.textMac}</p>
         <ol className="list-decimal pl-5 space-y-1">
           {(win ? r.stepsWin : r.stepsMac).map((s) => (

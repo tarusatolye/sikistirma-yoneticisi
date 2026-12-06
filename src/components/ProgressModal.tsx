@@ -36,7 +36,7 @@ export const ProgressModal: React.FC<{ t: T; state: ProgressState; onCancel: () 
       footer={<Button onClick={onCancel}>{t.progress.cancel}</Button>}
     >
       <div className="space-y-3">
-        <div className="text-sm text-white font-medium truncate" title={state.subject}>
+        <div className="text-fs-md text-white font-medium truncate" title={state.subject}>
           {state.subject}
         </div>
         <div>
@@ -47,21 +47,21 @@ export const ProgressModal: React.FC<{ t: T; state: ProgressState; onCancel: () 
               <div className="bg-violet-500 h-full transition-all duration-300 rounded-full" style={{ width: `${Math.min(100, pct)}%` }} />
             )}
           </div>
-          <div className="flex items-center justify-between mt-1.5 font-mono text-[11px] text-[#a0a7b6]">
+          <div className="flex items-center justify-between mt-1.5 font-mono text-fs-xs text-[#a0a7b6]">
             <span className="text-violet-400 font-semibold">{pct === null ? "" : `${pct}%`}</span>
             <span>
               {t.progress.elapsed}: {formatDuration(elapsed)} · {t.progress.remaining}: {formatDuration(remaining)}
             </span>
           </div>
         </div>
-        <div className="text-[11px] text-[#8e95a5] truncate font-mono" title={state.file}>
+        <div className="text-fs-xs text-[#8e95a5] truncate font-mono" title={state.file}>
           {state.file || t.progress.preparing}
         </div>
         <div>
           <button
             type="button"
             onClick={() => setDetails((d) => !d)}
-            className="flex items-center space-x-1 text-[11px] text-violet-400 hover:text-violet-300"
+            className="flex items-center space-x-1 text-fs-xs text-violet-400 hover:text-violet-300"
           >
             {details ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
             <span>
@@ -69,7 +69,7 @@ export const ProgressModal: React.FC<{ t: T; state: ProgressState; onCancel: () 
             </span>
           </button>
           {details && (
-            <ul className="mt-2 h-36 overflow-y-auto bg-[#1b1e23] border border-[#343a46] rounded-md px-3 py-2 font-mono text-[11px] text-[#c0c5d1] space-y-0.5">
+            <ul className="mt-2 h-36 overflow-y-auto bg-[#1b1e23] border border-[#343a46] rounded-md px-3 py-2 font-mono text-fs-xs text-[#c0c5d1] space-y-0.5">
               {state.files.slice(-300).map((f, i) => (
                 <li key={i} className="truncate">
                   {f}

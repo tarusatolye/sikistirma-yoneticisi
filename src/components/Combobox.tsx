@@ -44,7 +44,7 @@ export function Combobox<T extends string | number>({ value, options, onChange, 
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-center justify-between bg-[#181a1e] border border-[#343a46] rounded-md px-3 py-1.5 text-xs text-white text-left focus:outline-none focus:border-violet-500 transition-colors"
+        className="w-full flex items-center justify-between bg-[#181a1e] border border-[#343a46] rounded-md px-3 py-1.5 text-fs-sm text-white text-left focus:outline-none focus:border-violet-500 transition-colors"
       >
         <span className="truncate">{selected?.label ?? ""}</span>
         <ChevronDown size={16} className="text-[#8e95a5] shrink-0 ml-2" />
@@ -63,7 +63,7 @@ export function Combobox<T extends string | number>({ value, options, onChange, 
                   onChange(o.value);
                   setOpen(false);
                 }}
-                className="w-full flex items-center justify-between px-3 py-1.5 text-xs text-left text-white hover:bg-violet-950"
+                className="w-full flex items-center justify-between px-3 py-1.5 text-fs-sm text-left text-white hover:bg-violet-950"
               >
                 <span>{o.label}</span>
                 {o.value === value && <Check size={16} className="text-violet-400" />}

@@ -146,3 +146,25 @@ test('ana pencere ortak kabukta: UygulamaKabugu, BosDurum, uygulama rengi', () =
   const giris = fs.readFileSync(path.join(kok, 'src', 'index.css'), 'utf8');
   assert.ok(giris.indexOf('tarus-masaustu-ayarlar.css') < giris.indexOf('./app.css'), 'kit CSS app.css\'ten önce');
 });
+
+test('yazı: yalnız --fs-* token köprüsü; sabit px / text-xs|sm / text-[Npx] yok', () => {
+  const dosyalar = [];
+  const gez = (d) => { for (const a of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, a.name);
+    if (a.isDirectory()) gez(p); else if (/\.(tsx?|css)$/.test(a.name) && !kitMi(p) && !/[\\/]styles[\\/]tarus/.test(p)) dosyalar.push(p);
+  } };
+  gez(path.join(kok, 'src'));
+  const kotu = [];
+  for (const p of dosyalar) {
+    const m = fs.readFileSync(p, 'utf8').match(/\btext-(?:xs|sm|base|lg|xl|[2-9]xl|\[\d[^\]]*px\])|font-size:\s*\d+px|fontSize/g);
+    if (m) kotu.push(path.relative(kok, p) + ': ' + m.join(','));
+  }
+  assert.deepEqual(kotu, []);
+  const tw = fs.readFileSync(path.join(kok, 'tailwind.config.js'), 'utf8');
+  assert.match(tw, /"fs-sm":\s*"var\(--fs-sm\)"/);
+});
+
+test('ana pencere tek boyut 780×600, en az 680×480, ortada', () => {
+  const m = fs.readFileSync(path.join(kok, 'electron', 'main.cjs'), 'utf8');
+  assert.match(m, /width:\s*780,\s*height:\s*600,\s*minWidth:\s*680,\s*minHeight:\s*480,\s*center:\s*true/);
+});
