@@ -15,14 +15,16 @@ import {
   Files,
   X,
   Upload,
+  PackageOpen,
+  type LucideIcon,
 } from "lucide-react";
+import { UygulamaKabugu, BosDurum, Dugme, SimgeDugmesi } from "./components/ayarlar";
 import { dragOutSync, invoke, listen, pathForFile, rendererReady } from "./bridge";
 import { translations, fmt } from "./i18n";
 import { temaIzle } from "./tema";
 import { AppSettings, ArchiveInfo, CompressOptions, FORMAT_CAPS, JobResult, ListResult, RarStatus } from "./types";
 import { buildTree, parentPath, TreeNode } from "./tree";
 import { formatSize, baseName } from "./format";
-import { BrandMark } from "./components/BrandMark";
 import { Sidebar } from "./components/Sidebar";
 import { ArchiveTable, ContextAction } from "./components/ArchiveTable";
 import { PasswordModal } from "./components/PasswordModal";
@@ -641,17 +643,10 @@ export const App: React.FC = () => {
   // ---------------------------------------------------------------------------
   // Render
 
-  const toolButton = (icon: React.ReactNode, title: string, onClick: () => void, disabled = false) => (
-    <button
-      onClick={onClick}
-      title={title}
-      aria-label={title}
-      disabled={disabled}
-      className="p-1.5 text-[#cfd3dc] hover:text-white hover:bg-[#383f4b] rounded transition-colors disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#cfd3dc]"
-    >
-      {icon}
-    </button>
+  const toolButton = (icon: LucideIcon, title: string, onClick: () => void, disabled = false) => (
+    <SimgeDugmesi simge={icon} etiket={title} onClick={onClick} disabled={disabled} />
   );
+  const ayrac = <span className="w-px h-4 bg-[var(--bdr-2)] mx-1" aria-hidden="true" />;
 
   const noArchive = !archive;
   const location = search.trim()
@@ -660,9 +655,111 @@ export const App: React.FC = () => {
     ? `${archive.info.name}${currentDir ? "/" + currentDir : ""}`
     : "";
 
+  const arac = (
+    <>
+      <div className="flex items-center gap-1">
+        {toolButton(FolderOpen, `${t.toolbar.open} (Ctrl/⌘+O)`, openDialog)}
+        {toolButton(PackagePlus, `${t.toolbar.compress} (Ctrl/⌘+N)`, () => setCompressItems([]))}
+        {ayrac}
+        {/* Extract split button */}
+        <div className="relative flex items-center">
+          <SimgeDugmesi simge={FolderOutput} etiket={t.toolbar.extractFolder} onClick={() => extract("folder", null)} disabled={noArchive} />
+          <SimgeDugmesi simge={ChevronDown} etiket={t.toolbar.extract} onClick={() => setExtractMenuOpen(!extractMenuOpen)} disabled={noArchive} />
+          {extractMenuOpen && archive && (
+            <div
+              className="absolute left-0 top-full mt-1.5 w-64 bg-[var(--card)] border border-[var(--bdr-2)] rounded-lg shadow-xl py-1 z-50 text-xs text-[var(--text)]"
+              onMouseLeave={() => setExtractMenuOpen(false)}
+            >
+              {[
+                [t.toolbar.extractHere, () => extract("here", null), "Ctrl/⌘+E"],
+                [t.toolbar.extractFolder, () => extract("folder", null), "⌥/Alt+E"],
+                [t.toolbar.extractTo, () => extract("to", null), "⇧+E"],
+              ].map(([label, fn, key]) => (
+                <button
+                  key={label as string}
+                  onClick={fn as () => void}
+                  className="w-full text-left px-3 py-1.5 hover:bg-[var(--ovl-3)] flex items-center justify-between"
+                >
+                  <span>{label as string}</span>
+                  <span className="text-[10px] text-[var(--muted)] font-mono">{key as string}</span>
+                </button>
+              ))}
+              <div className="h-px bg-[var(--bdr-1)] my-1" />
+              <button
+                disabled={!selected.length}
+                onClick={() => extract("to", selected)}
+                className="w-full text-left px-3 py-1.5 hover:bg-[var(--ovl-3)] flex items-center justify-between disabled:opacity-40 disabled:hover:bg-transparent"
+              >
+                <span>{t.toolbar.extractSelected}</span>
+                <span className="text-[11px] text-[var(--muted)] font-mono">{selected.length}</span>
+              </button>
+            </div>
+          )}
+        </div>
+        {toolButton(ShieldCheck, t.toolbar.test, testArchive, noArchive)}
+        {ayrac}
+        {toolButton(FilePlus2, t.toolbar.add, () => addItems(), noArchive)}
+        {toolButton(Trash2, t.toolbar.delete, () => deleteItems(selected), noArchive || !selected.length)}
+        {toolButton(Info, `${t.toolbar.info} (Ctrl/⌘+I)`, () => setInfoOpen(true), noArchive)}
+        {ayrac}
+        {toolButton(SettingsIcon, t.toolbar.settings, () => invoke("open_settings"))}
+      </div>
+      <div className="flex items-center gap-2 ml-auto w-64">
+        <div className="relative flex-1">
+          <Search size={16} className="absolute left-2.5 top-2 text-[var(--muted)]" />
+          <input
+            ref={searchRef}
+            type="text"
+            value={search}
+            disabled={noArchive}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={t.toolbar.searchPrompt}
+            aria-label={t.toolbar.searchPrompt}
+            className="w-full bg-[var(--input-bg)] border border-[var(--bdr-2)] rounded-md pl-8 pr-3 h-8 text-xs text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors disabled:opacity-50"
+          />
+        </div>
+        {archive && toolButton(X, t.toolbar.close, closeArchive)}
+      </div>
+    </>
+  );
+
+  const durum = (
+    <div className="flex w-full items-center justify-between min-w-0">
+      <div className="flex items-center gap-2.5 min-w-0">
+        <span className="font-mono select-all">{__APP_VERSION__}</span>
+        <span className={`w-2 h-2 rounded-full ${env.sevenZipFound ? "bg-emerald-500" : "bg-amber-500"}`} />
+        <span>{env.sevenZipFound ? t.statusBar.engineReady : t.statusBar.engineMissing}</span>
+        {archive && (
+          <span className="truncate">
+            · {archive.info.type}
+            {archive.info.solid ? ", solid" : ""}
+            {archive.info.hasEncrypted ? " · 🔒" : ""}
+          </span>
+        )}
+      </div>
+      {archive && (
+        <div className="flex items-center gap-4 font-mono">
+          {selected.length > 0 && <span className="text-[var(--accent-lt)]">{fmt(t.statusBar.selected, { count: selected.length })}</span>}
+          <div className="flex items-center gap-1.5">
+            <Files size={16} />
+            <span>
+              {fmt(t.statusBar.files, { count: fileCount })}, {fmt(t.statusBar.folders, { count: folderCount })}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <HardDrive size={16} />
+            <span>
+              {formatSize(totalSize, lang)} → {formatSize(archive.info.archiveSize, lang)}
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <div
-      className="flex h-screen bg-[#181a1e] text-[#d6d9e0] flex-col overflow-hidden font-sans select-none relative"
+      className="relative h-screen overflow-hidden select-none"
       onDragOver={(e) => {
         e.preventDefault();
         if (!busy || compressItems) setDragging(true);
@@ -672,210 +769,66 @@ export const App: React.FC = () => {
       }}
       onDrop={onDrop}
     >
-      {/* Top toolbar, same layout as the download manager */}
-      <header className="h-12 bg-[#212429] border-b border-[#16181b] px-4 flex items-center justify-between shrink-0">
-        <div className="flex items-center space-x-2.5 min-w-0 w-56">
-          <BrandMark />
-          <h1 className="text-sm font-semibold tracking-wide text-white truncate">{t.appTitle}</h1>
-        </div>
-
-        <div className="flex items-center space-x-1.5 bg-[#2b3038] p-1 rounded-lg border border-[#373d47]">
-          {toolButton(<FolderOpen size={16} />, `${t.toolbar.open} (Ctrl/⌘+O)`, openDialog)}
-          {toolButton(<PackagePlus size={16} />, `${t.toolbar.compress} (Ctrl/⌘+N)`, () => setCompressItems([]))}
-
-          <div className="w-px h-4 bg-[#3d4452] mx-1" />
-
-          {/* Extract split button */}
-          <div className="relative">
-            <div className="flex items-center">
-              <button
-                onClick={() => extract("folder", null)}
-                title={t.toolbar.extractFolder}
-                aria-label={t.toolbar.extractFolder}
-                disabled={noArchive}
-                className="p-1.5 text-[#cfd3dc] hover:text-white hover:bg-[#383f4b] rounded-l transition-colors disabled:opacity-35 disabled:hover:bg-transparent"
-              >
-                <FolderOutput size={16} />
-              </button>
-              <button
-                onClick={() => setExtractMenuOpen(!extractMenuOpen)}
-                title={t.toolbar.extract}
-                aria-label={t.toolbar.extract}
-                disabled={noArchive}
-                className="p-1 text-[#8e95a5] hover:text-white hover:bg-[#383f4b] rounded-r border-l border-[#373d47] transition-colors disabled:opacity-35 disabled:hover:bg-transparent"
-              >
-                <ChevronDown size={16} />
-              </button>
-            </div>
-            {extractMenuOpen && archive && (
-              <div
-                className="absolute left-0 top-full mt-1.5 w-64 bg-[#212429] border border-[#373d47] rounded-lg shadow-xl py-1 z-50 text-xs text-[#d6d9e0]"
-                onMouseLeave={() => setExtractMenuOpen(false)}
-              >
-                {[
-                  [t.toolbar.extractHere, () => extract("here", null), "Ctrl/⌘+E"],
-                  [t.toolbar.extractFolder, () => extract("folder", null), "⌥/Alt+E"],
-                  [t.toolbar.extractTo, () => extract("to", null), "⇧+E"],
-                ].map(([label, fn, key]) => (
-                  <button
-                    key={label as string}
-                    onClick={fn as () => void}
-                    className="w-full text-left px-3 py-1.5 hover:bg-violet-950 hover:text-white flex items-center justify-between"
-                  >
-                    <span>{label as string}</span>
-                    <span className="text-[10px] text-[#8e95a5] font-mono">{key as string}</span>
-                  </button>
-                ))}
-                <div className="h-px bg-[#323843] my-1" />
-                <button
-                  disabled={!selected.length}
-                  onClick={() => extract("to", selected)}
-                  className="w-full text-left px-3 py-1.5 hover:bg-violet-950 hover:text-white flex items-center justify-between disabled:opacity-40 disabled:hover:bg-transparent"
-                >
-                  <span>{t.toolbar.extractSelected}</span>
-                  <span className="text-[11px] text-[#8e95a5] font-mono">{selected.length}</span>
-                </button>
-              </div>
-            )}
-          </div>
-
-          {toolButton(<ShieldCheck size={16} />, t.toolbar.test, testArchive, noArchive)}
-
-          <div className="w-px h-4 bg-[#3d4452] mx-1" />
-
-          {toolButton(<FilePlus2 size={16} />, t.toolbar.add, () => addItems(), noArchive)}
-          {toolButton(<Trash2 size={16} />, t.toolbar.delete, () => deleteItems(selected), noArchive || !selected.length)}
-          {toolButton(<Info size={16} />, `${t.toolbar.info} (Ctrl/⌘+I)`, () => setInfoOpen(true), noArchive)}
-
-          <div className="w-px h-4 bg-[#3d4452] mx-1" />
-
-          {toolButton(<SettingsIcon size={16} />, t.toolbar.settings, () => invoke("open_settings"))}
-        </div>
-
-        <div className="flex items-center space-x-2 w-56 justify-end">
-          <div className="relative flex-1">
-            <Search size={16} className="absolute left-2.5 top-2 text-[#8e95a5]" />
-            <input
-              ref={searchRef}
-              type="text"
-              value={search}
-              disabled={noArchive}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t.toolbar.searchPrompt}
-              className="w-full bg-[#181a1e] border border-[#343a46] rounded-md pl-8 pr-3 py-1 text-xs text-[#cfd3dc] placeholder-[#6f7787] focus:outline-none focus:border-violet-500 transition-colors disabled:opacity-50"
-            />
-          </div>
-          {archive && (
-            <button onClick={closeArchive} title={t.toolbar.close} aria-label={t.toolbar.close} className="p-1 text-[#8e95a5] hover:text-white rounded hover:bg-[#343a46]">
-              <X size={16} />
-            </button>
-          )}
-        </div>
-      </header>
-
-      {/* Main split view: folder tree + archive contents */}
-      <div className="flex flex-1 overflow-hidden">
-        <Sidebar
-          t={t}
-          root={tree?.root || null}
-          archiveName={archive?.info.name || ""}
-          currentDir={search ? "\0" : currentDir}
-          onSelectDir={(p) => {
-            setSearch("");
-            setCurrentDir(p);
-            setSelected([]);
-          }}
-          recent={settings.recent || []}
-          activeArchive={archive?.info.path || null}
-          onOpenRecent={(p) => openArchive(p)}
-          onClearRecent={() => {
-            setSettings((s) => ({ ...s, recent: [] }));
-            invoke("save_settings", { newSettings: { recent: [] } });
-          }}
-        />
-        <main className="flex-1 flex flex-col overflow-hidden">
-          {archive ? (
-            <ArchiveTable
-              t={t}
-              lang={lang}
-              rows={rows}
-              searchMode={Boolean(search.trim())}
-              location={location}
-              canGoUp={!search && currentDir !== ""}
-              onUp={() => {
-                setCurrentDir(parentPath(currentDir));
-                setSelected([]);
-              }}
-              selected={selected}
-              onSelect={setSelected}
-              onOpen={openNode}
-              onDragOut={dragOutNodes}
-              onContext={onContext}
-              canModify={archive.info.supportsModification}
-              solid={archive.info.solid}
-            />
-          ) : (
-            <div className="flex-1 flex flex-col items-center justify-center text-center p-8 space-y-4 text-[#8e95a5]">
-              <BrandMark className="w-16 h-16 rounded-2xl opacity-90" />
-              <h2 className="text-lg text-white font-semibold">{t.empty.title}</h2>
-              <p className="whitespace-pre-line text-sm max-w-md leading-relaxed">{t.empty.text}</p>
-              <div className="flex items-center space-x-2 pt-1">
-                <button
-                  onClick={openDialog}
-                  className="flex items-center space-x-1.5 px-3.5 py-1.5 text-xs bg-violet-600 hover:bg-violet-500 text-white rounded font-medium shadow-sm transition-colors"
-                >
-                  <FolderOpen size={16} />
-                  <span>{t.empty.openButton}</span>
-                </button>
-                <button
-                  onClick={() => setCompressItems([])}
-                  className="flex items-center space-x-1.5 px-3.5 py-1.5 text-xs bg-[#2d323b] hover:bg-[#383e4a] text-[#cfd3dc] rounded border border-[#3b424e] transition-colors"
-                >
-                  <PackagePlus size={16} />
-                  <span>{t.empty.compressButton}</span>
-                </button>
-              </div>
-              <p className="text-[11px] text-[#6e7687] max-w-md">{t.empty.formats}</p>
-            </div>
-          )}
-        </main>
-      </div>
-
-      {/* Bottom status bar */}
-      <footer className="h-7 bg-[#1c1f24] border-t border-[#16181b] px-4 flex items-center justify-between text-xs text-[#8e95a5] shrink-0">
-        <div className="flex items-center space-x-2.5 min-w-0">
-          <span className="text-[11px] font-mono text-[#8e95a5] select-all">{__APP_VERSION__}</span>
-          <div
-            className={`w-2 h-2 rounded-full shadow-sm ${env.sevenZipFound ? "bg-emerald-500 shadow-emerald-500/50" : "bg-amber-500 shadow-amber-500/50"}`}
+      <UygulamaKabugu
+        className="sy-kabuk"
+        uygulama={t.appTitle}
+        simge={<img src="/favicon.svg" alt="" />}
+        arac={arac}
+        yan={
+          <Sidebar
+            t={t}
+            root={tree?.root || null}
+            archiveName={archive?.info.name || ""}
+            currentDir={search ? "\0" : currentDir}
+            onSelectDir={(p) => {
+              setSearch("");
+              setCurrentDir(p);
+              setSelected([]);
+            }}
+            recent={settings.recent || []}
+            activeArchive={archive?.info.path || null}
+            onOpenRecent={(p) => openArchive(p)}
+            onClearRecent={() => {
+              setSettings((s) => ({ ...s, recent: [] }));
+              invoke("save_settings", { newSettings: { recent: [] } });
+            }}
           />
-          <span className="text-[12px] text-[#a0a7b6]">{env.sevenZipFound ? t.statusBar.engineReady : t.statusBar.engineMissing}</span>
-          {archive && (
-            <span className="text-[12px] text-[#a0a7b6] truncate">
-              · {archive.info.type}
-              {archive.info.solid ? ", solid" : ""}
-              {archive.info.hasEncrypted ? " · 🔒" : ""}
-            </span>
-          )}
-        </div>
-        {archive && (
-          <div className="flex items-center space-x-4 text-[12px] text-[#a0a7b6] font-mono">
-            {selected.length > 0 && <span className="text-violet-400">{fmt(t.statusBar.selected, { count: selected.length })}</span>}
-            <div className="flex items-center space-x-1.5">
-              <Files size={16} className="text-[#8e95a5]" />
-              <span>
-                {fmt(t.statusBar.files, { count: fileCount })}, {fmt(t.statusBar.folders, { count: folderCount })}
-              </span>
-            </div>
-            <div className="flex items-center space-x-1.5">
-              <HardDrive size={16} className="text-[#8e95a5]" />
-              <span>
-                {formatSize(totalSize, lang)} → {formatSize(archive.info.archiveSize, lang)}
-              </span>
-            </div>
-          </div>
+        }
+        durum={durum}
+      >
+        {archive ? (
+          <ArchiveTable
+            t={t}
+            lang={lang}
+            rows={rows}
+            searchMode={Boolean(search.trim())}
+            location={location}
+            canGoUp={!search && currentDir !== ""}
+            onUp={() => {
+              setCurrentDir(parentPath(currentDir));
+              setSelected([]);
+            }}
+            selected={selected}
+            onSelect={setSelected}
+            onOpen={openNode}
+            onDragOut={dragOutNodes}
+            onContext={onContext}
+            canModify={archive.info.supportsModification}
+            solid={archive.info.solid}
+          />
+        ) : (
+          <BosDurum
+            simge={PackageOpen}
+            baslik={t.empty.title}
+            aciklama={t.empty.text}
+            eylem={
+              <div className="flex items-center gap-2">
+                <Dugme gorunum="birincil" simge={FolderOpen} onClick={openDialog}>{t.empty.openButton}</Dugme>
+                <Dugme simge={PackagePlus} onClick={() => setCompressItems([])}>{t.empty.compressButton}</Dugme>
+              </div>
+            }
+          />
         )}
-      </footer>
-
       {/* Drop overlay */}
       {dragging && (
         <div className="absolute inset-2 z-40 rounded-xl border-2 border-dashed border-violet-500/70 bg-violet-950/30 flex items-center justify-center pointer-events-none">
@@ -948,12 +901,7 @@ export const App: React.FC = () => {
               <p className="text-[11px] text-red-400 mt-1.5 leading-relaxed break-words">{t.update.failed} {updateError}</p>
             )}
             <div className="mt-2.5 flex items-center space-x-2">
-              <button
-                onClick={() => invoke("restart_and_update")}
-                className="px-2.5 py-1 text-xs bg-violet-600 hover:bg-violet-500 text-white rounded font-medium shadow-sm transition-colors"
-              >
-                {t.update.restart}
-              </button>
+              <Dugme gorunum="birincil" onClick={() => invoke("restart_and_update")}>{t.update.restart}</Dugme>
               <button onClick={() => { setUpdateVersion(null); setUpdateError(null); }} className="px-2 py-1 text-xs text-[#8e95a5] hover:text-white transition-colors">
                 {t.update.later}
               </button>
@@ -961,6 +909,7 @@ export const App: React.FC = () => {
           </div>
         </div>
       )}
+      </UygulamaKabugu>
     </div>
   );
 };

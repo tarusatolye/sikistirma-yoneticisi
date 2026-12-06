@@ -7,6 +7,7 @@
 @import "./styles/tarus-tema-yamasi.css";
 @import "./styles/tarus-atomik.css";
 @import "./styles/tarus-masaustu-ayarlar.css";
+@import "./app.css";
 @import "./ayarlar.css";
 
 @tailwind base;

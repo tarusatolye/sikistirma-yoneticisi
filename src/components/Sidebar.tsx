@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Folder, FolderOpen, ChevronDown, ChevronRight, PanelLeftClose, PanelLeft, History, Trash2, FileArchive } from "lucide-react";
+import { Folder, FolderOpen, ChevronDown, ChevronRight, History, Trash2, FileArchive } from "lucide-react";
 import { TreeNode } from "../tree";
 import { T } from "../i18n";
 import { baseName } from "../format";
@@ -27,7 +27,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onOpenRecent,
   onClearRecent,
 }) => {
-  const [collapsed, setCollapsed] = useState(false);
   const [expanded, setExpanded] = useState<Set<string>>(new Set([""]));
   const [recentOpen, setRecentOpen] = useState(true);
 
@@ -43,18 +42,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   }, [currentDir]);
 
   useEffect(() => setExpanded(new Set([""])), [root]);
-
-  if (collapsed) {
-    return (
-      <aside className="w-10 bg-[#212429] border-r border-[#16181b] flex flex-col items-center select-none">
-        <div className="h-10 flex items-center">
-          <button onClick={() => setCollapsed(false)} title={t.sidebar.folders} aria-label={t.sidebar.folders} className="text-[#8e95a5] hover:text-white transition-colors">
-            <PanelLeft size={16} />
-          </button>
-        </div>
-      </aside>
-    );
-  }
 
   const toggle = (p: string) =>
     setExpanded((prev) => {
@@ -101,15 +88,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <aside className="w-60 bg-[#212429] border-r border-[#16181b] flex flex-col select-none text-[#cfd3dc] text-[13px] font-sans shrink-0">
-      <div className="h-10 px-3 flex items-center justify-between border-b border-[#16181b] text-[#8e95a5]">
-        <span className="text-xs font-medium opacity-60">{t.sidebar.folders}</span>
-        <button onClick={() => setCollapsed(true)} title={t.sidebar.folders} aria-label={t.sidebar.folders} className="hover:text-white transition-colors">
-          <PanelLeftClose size={16} />
-        </button>
-      </div>
+    <div className="flex flex-col select-none text-[var(--text)] text-[13px]">
+      <div className="px-1 pb-2 text-xs font-medium text-[var(--muted)]">{t.sidebar.folders}</div>
 
-      <div className="flex-1 overflow-y-auto py-2 px-2 space-y-0.5">
+      <div className="space-y-0.5">
         {root ? renderNode(root, 0) : <div className="px-2.5 py-1.5 text-xs text-[#6e7687]">{t.sidebar.noArchive}</div>}
 
         {recent.length > 0 && (
@@ -144,6 +126,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </>
         )}
       </div>
-    </aside>
+    </div>
   );
 };

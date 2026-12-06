@@ -1,0 +1,14 @@
+/* Uygulamaya özgü stil; kit sınıflarını (tarus-*) ezmez. */
+/* Uygulama rengi: simge plakasının üst rengi (docs/icon.svg). marka.json'da Sıkıştırma girişi yok; eklenince oradaki `renk` buraya yazılır. */
+:root { --uygulama-renk: #5b21b6; }
+
+/* Ana pencere: içerik alanı arşiv tablosunu kenarsız doldurur (tablo kendi kaydırmasını yönetir). */
+.sy-kabuk .tarus-kabuk-icerik { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.sy-kabuk .tarus-kabuk-yan { padding: var(--sp-2); }
+
+/* Geçici: kit düğme ölçüleri yalnız `.tarus-ayar-sayfa` kapsamında tanımlı; ana pencere kabuğunda da gerekir.
+   Kabukta düzeltilince (kit CSS'inde `.tarus-kabuk` kapsamı) bu blok silinir. */
+.sy-kabuk {
+  --ayar-cizgi: calc(var(--sp-1) / 4);
+  --ayar-denetim-h: var(--sp-8);
+}

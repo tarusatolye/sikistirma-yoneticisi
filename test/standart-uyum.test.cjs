@@ -132,3 +132,16 @@ test('kit dosyaları kabuktaki kaynakla birebir aynı', (t) => {
   const farkli = ciftler.filter(([a, b]) => !fs.existsSync(b) || !fs.readFileSync(a).equals(fs.readFileSync(b))).map(([, b]) => b);
   assert.deepEqual(farkli, []);
 });
+
+test('ana pencere ortak kabukta: UygulamaKabugu, BosDurum, uygulama rengi', () => {
+  const app = fs.readFileSync(path.join(kok, 'src', 'App.tsx'), 'utf8');
+  assert.match(app, /<UygulamaKabugu/);
+  assert.match(app, /<BosDurum/);
+  assert.doesNotMatch(app, /<header|<footer/, 'elle yazılmış başlık/alt çubuk yok');
+  assert.doesNotMatch(app, /bg-violet-[67]00|BrandMark/, 'sabit mor birincil düğme yok');
+  const css = fs.readFileSync(path.join(kok, 'src', 'app.css'), 'utf8');
+  assert.match(css, /:root\s*{\s*--uygulama-renk:\s*#[0-9a-fA-F]{6}/);
+  assert.doesNotMatch(css, /--accent\s*:/, 'ana pencerede --accent yazılmaz');
+  const giris = fs.readFileSync(path.join(kok, 'src', 'index.css'), 'utf8');
+  assert.ok(giris.indexOf('tarus-masaustu-ayarlar.css') < giris.indexOf('./app.css'), 'kit CSS app.css\'ten önce');
+});

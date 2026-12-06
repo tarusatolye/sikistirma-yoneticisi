@@ -44,9 +44,8 @@ const tr = {
     searchResults: "Arama Sonuçları",
   },
   empty: {
-    title: "Bir arşiv açın",
-    text: "Arşivi bu pencereye sürükleyip bırakın ya da Arşiv Aç'a tıklayın.\nDosya veya klasör bırakırsanız yeni arşiv oluşturulur.",
-    formats: "RAR, ZIP, 7z, TAR, GZ, BZ2, XZ, ZST, CAB, ISO ve 7-Zip'in okuduğu tüm biçimler",
+    title: "Arşiv Açık Değil",
+    text: "Arşivi bu pencereye sürükleyin ya da Arşiv Aç'a tıklayın.",
     openButton: "Arşiv Aç",
     compressButton: "Arşiv Oluştur",
   },
@@ -287,9 +286,8 @@ const en: Strings = {
     searchResults: "Search Results",
   },
   empty: {
-    title: "Open an archive",
-    text: "Drop an archive on this window or click Open Archive.\nDrop files or folders to create a new archive.",
-    formats: "RAR, ZIP, 7z, TAR, GZ, BZ2, XZ, ZST, CAB, ISO and every format 7-Zip reads",
+    title: "No Archive Open",
+    text: "Drop an archive on this window or click Open Archive.",
     openButton: "Open Archive",
     compressButton: "Create Archive",
   },
