@@ -32,3 +32,12 @@
 
 /* Ayarlar, ana pencerenin içinde sayfa olarak açılır: kit sayfası içerik alanını doldurur. */
 .sy-kabuk .tarus-kabuk-icerik > .tarus-ayar-sayfa { flex: 1; min-height: 0; height: auto; }
+
+/* Yan panel: klasör ağacı üstte kayar, Ayarlar/Hakkında menüsü altta sabit. */
+.sy-kabuk .tarus-kabuk-yan { display: flex; flex-direction: column; overflow: hidden; }
+.sy-yan { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: var(--sp-3); }
+.sy-yan-agac { flex: 1; min-height: 0; overflow-y: auto; }
+.sy-yan .tarus-yan-menu { height: auto; flex: none; gap: 0; }
+.sy-yan .tarus-yan-menu-ust { display: none; }
+.sy-yan .tarus-yan-menu-alt { padding-top: var(--sp-2); }
+.sy-kabuk .tarus-ayar-alan { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-6); }

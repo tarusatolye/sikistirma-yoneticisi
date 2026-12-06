@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import {
-  AyarlarSayfasi, AyarBolumu, AyarSatiri, Anahtar, Secim, Dugme, TemaBolumu, GenelBolumu, HakkindaBolumu, GuncellemeKarti,
+  AyarlarSayfasi, AyarBolumu, AyarSatiri, Anahtar, Secim, Dugme, TemaBolumu, GenelBolumu, HakkindaSayfasi, GuncellemeKarti,
   type GuncellemeDurumu,
 } from "./components/ayarlar";
 import { AppSettings, ArchiveFormat, FORMAT_ORDER, Lang, RarStatus } from "./types";
@@ -11,7 +11,8 @@ import { invoke, listen } from "./bridge";
 const DEPO = "https://github.com/tarusatolye/sikistirma-yoneticisi";
 const AYAR_LOGO = "/favicon.svg";
 
-export function SettingsPage() {
+/** Ayarlar ve Hakkında sayfaları (ana pencere içeriği; yan menüdeki öğeye göre). */
+export function SettingsPage({ sayfa = "ayarlar" }: { sayfa?: "ayarlar" | "hakkinda" }) {
   const [s, setS] = useState<AppSettings | null>(null);
   const [rar, setRar] = useState<RarStatus | null>(null);
   const [rarHata, setRarHata] = useState("");
@@ -55,12 +56,9 @@ export function SettingsPage() {
   const ac = (url: string) => invoke("open_external", { url });
   const surum = __APP_VERSION__;
 
-  return (
+  const ayarlar = (
     <AyarlarSayfasi
       dil={dil}
-      uygulama={translations[dil].appTitle}
-      simge={simge}
-      surum={surum}
       tema={<TemaBolumu dil={dil} tema={s.theme || "system"} onDegis={(tema) => kaydet({ theme: tema })} />}
       genel={
         <GenelBolumu
@@ -120,32 +118,35 @@ export function SettingsPage() {
           ),
         },
       ]}
-      hakkinda={
-        <HakkindaBolumu
+    />
+  );
+
+  const hakkinda = (
+    <HakkindaSayfasi
+      dil={dil}
+      uygulama={translations[dil].appTitle}
+      simge={simge}
+      surum={surum}
+      aciklama={t.aboutDesc}
+      depoUrl={DEPO}
+      sozlesmeUrl={`${DEPO}/blob/main/KULLANIM-SOZLESMESI.md`}
+      onBaglanti={ac}
+      ucuncuTaraf={[
+        { ad: "7-Zip", lisans: "LGPL, BSD 3-clause", url: "https://www.7-zip.org" },
+        { ad: "RAR (RARLAB)", lisans: t.rarLicense, url: "https://www.rarlab.com" },
+      ]}
+      guncelleme={
+        <GuncellemeKarti
           dil={dil}
-          uygulama={translations[dil].appTitle}
-          simge={simge}
-          surum={surum}
-          aciklama={t.aboutDesc}
-          depoUrl={DEPO}
-          sozlesmeUrl={`${DEPO}/blob/main/KULLANIM-SOZLESMESI.md`}
-          onBaglanti={ac}
-          ucuncuTaraf={[
-            { ad: "7-Zip", lisans: "LGPL, BSD 3-clause", url: "https://www.7-zip.org" },
-            { ad: "RAR (RARLAB)", lisans: t.rarLicense, url: "https://www.rarlab.com" },
-          ]}
-          guncelleme={
-            <GuncellemeKarti
-              dil={dil}
-              durum={durum}
-              otomatik={s.auto_update_check !== false}
-              onOtomatik={(v) => kaydet({ auto_update_check: v })}
-              onDenetle={() => invoke("check_for_updates")}
-              onYenidenBaslat={() => invoke("restart_and_update")}
-            />
-          }
+          durum={durum}
+          otomatik={s.auto_update_check !== false}
+          onOtomatik={(v) => kaydet({ auto_update_check: v })}
+          onDenetle={() => invoke("check_for_updates")}
+          onYenidenBaslat={() => invoke("restart_and_update")}
         />
       }
     />
   );
+
+  return sayfa === "hakkinda" ? hakkinda : ayarlar;
 }

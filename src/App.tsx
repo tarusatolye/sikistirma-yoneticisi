@@ -18,7 +18,7 @@ import {
   PackageOpen,
   type LucideIcon,
 } from "lucide-react";
-import { UygulamaKabugu, BosDurum, Dugme, SimgeDugmesi } from "./components/ayarlar";
+import { YanMenu, YAN_AYARLAR, YAN_HAKKINDA, UygulamaKabugu, BosDurum, Dugme, SimgeDugmesi } from "./components/ayarlar";
 import { dragOutSync, invoke, listen, pathForFile, rendererReady } from "./bridge";
 import { translations, fmt } from "./i18n";
 import { temaIzle } from "./tema";
@@ -76,7 +76,7 @@ export const App: React.FC = () => {
   const [rarReq, setRarReq] = useState<{ resolve: (installed: boolean) => void; page: string } | null>(null);
   const [compressItems, setCompressItems] = useState<string[] | null>(null);
   const [infoOpen, setInfoOpen] = useState(false);
-  const [view, setView] = useState<"archive" | "settings">("archive");
+  const [view, setView] = useState<"archive" | "ayarlar" | "hakkinda">("archive");
   const [progress, setProgress] = useState<(ProgressState & { id: number }) | null>(null);
   const [updateVersion, setUpdateVersion] = useState<string | null>(null);
   const [updateError, setUpdateError] = useState<string | null>(null);
@@ -705,7 +705,7 @@ export const App: React.FC = () => {
         {toolButton(Trash2, t.toolbar.delete, () => deleteItems(selected), noArchive || !selected.length)}
         {toolButton(Info, `${t.toolbar.info} (Ctrl/⌘+I)`, () => setInfoOpen(true), noArchive)}
         {ayrac}
-        {toolButton(SettingsIcon, t.toolbar.settings, () => setView("settings"))}
+        {toolButton(SettingsIcon, t.toolbar.settings, () => setView("ayarlar"))}
       </div>
       <div className="flex items-center gap-2 ml-auto w-64">
         <div className="relative flex-1">
@@ -778,32 +778,35 @@ export const App: React.FC = () => {
         simge={<img src="/favicon.svg" alt="" />}
         arac={arac}
         yan={
-          <Sidebar
-            t={t}
-            root={tree?.root || null}
-            archiveName={archive?.info.name || ""}
-            currentDir={search ? "\0" : currentDir}
-            settingsActive={view === "settings"}
-            onOpenSettings={() => setView("settings")}
-            onSelectDir={(p) => {
-              setView("archive");
-              setSearch("");
-              setCurrentDir(p);
-              setSelected([]);
-            }}
-            recent={settings.recent || []}
-            activeArchive={archive?.info.path || null}
-            onOpenRecent={(p) => { setView("archive"); openArchive(p); }}
-            onClearRecent={() => {
-              setSettings((s) => ({ ...s, recent: [] }));
-              invoke("save_settings", { newSettings: { recent: [] } });
-            }}
-          />
+          <div className="sy-yan">
+            <div className="sy-yan-agac">
+              <Sidebar
+              t={t}
+              root={tree?.root || null}
+              archiveName={archive?.info.name || ""}
+              currentDir={search ? "\0" : currentDir}
+              onSelectDir={(p) => {
+                setView("archive");
+                setSearch("");
+                setCurrentDir(p);
+                setSelected([]);
+              }}
+              recent={settings.recent || []}
+              activeArchive={archive?.info.path || null}
+              onOpenRecent={(p) => { setView("archive"); openArchive(p); }}
+              onClearRecent={() => {
+                setSettings((s) => ({ ...s, recent: [] }));
+                invoke("save_settings", { newSettings: { recent: [] } });
+              }}
+            />
+            </div>
+            <YanMenu dil={lang} ogeler={[]} aktif={view === "archive" ? "" : view} onSec={(id) => setView(id === YAN_HAKKINDA ? "hakkinda" : id === YAN_AYARLAR ? "ayarlar" : "archive")} />
+          </div>
         }
         durum={durum}
       >
-        {view === "settings" ? (
-          <SettingsPage />
+        {view !== "archive" ? (
+          <SettingsPage sayfa={view} />
         ) : archive ? (
           <ArchiveTable
             t={t}

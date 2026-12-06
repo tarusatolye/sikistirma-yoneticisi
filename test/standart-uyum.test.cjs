@@ -96,7 +96,8 @@ test('Ayarlar: modal yok, kit sayfası ana pencerede, anında kayıt', () => {
   assert.match(sayfa, /<AyarlarSayfasi/);
   assert.match(sayfa, /<TemaBolumu/);
   assert.match(sayfa, /<GenelBolumu/);
-  assert.match(sayfa, /<HakkindaBolumu/);
+  assert.match(sayfa, /<HakkindaSayfasi/);
+  assert.doesNotMatch(sayfa, /hakkinda=\{/, 'Hakkında Ayarlar sekmesi değil');
   assert.match(sayfa, /<GuncellemeKarti/);
   assert.match(sayfa, /tur: "sikistirma"/);
   assert.doesNotMatch(sayfa, /<button|<select|className="[^"]*\b(bg|px|py|text)-/, 'Tailwind düğme/select yok');
@@ -105,9 +106,8 @@ test('Ayarlar: modal yok, kit sayfası ana pencerede, anında kayıt', () => {
   const main = fs.readFileSync(path.join(kok, 'electron', 'main.cjs'), 'utf8');
   assert.doesNotMatch(main, /openSettingsWindow|open_settings/);
   const app = fs.readFileSync(path.join(kok, 'src', 'App.tsx'), 'utf8');
-  assert.match(app, /<SettingsPage \/>/, 'Ayarlar ana pencerede sayfa olarak açılır');
-  const yan = fs.readFileSync(path.join(kok, 'src', 'components', 'Sidebar.tsx'), 'utf8');
-  assert.match(yan, /onOpenSettings/);
+  assert.match(app, /<SettingsPage sayfa=/, 'Ayarlar ve Hakkında ana pencerede sayfa olarak açılır');
+  assert.match(app, /<YanMenu/, 'sol menü kitin YanMenu bileşeni');
 });
 
 test('Hakkında: «v»siz sürüm, MacRAR/Mesut atfı yok', () => {
