@@ -767,7 +767,7 @@ export const App: React.FC = () => {
         surum={__APP_VERSION__}
         className={`sy-kabuk ${/Mac/.test(navigator.platform) ? "sy-mac" : ""}`}
         uygulama={t.appTitle}
-        simge={<img src="/favicon.svg" alt="" />}
+        simge={<img src="./favicon.svg" alt="" />}
         arac={arac}
         yan={
           <div className="sy-yan">

@@ -9,7 +9,7 @@ import { translations } from "./i18n";
 import { invoke, listen } from "./bridge";
 
 const DEPO = "https://github.com/tarusatolye/sikistirma-yoneticisi";
-const AYAR_LOGO = "/favicon.svg";
+const AYAR_LOGO = "./favicon.svg";
 
 /** Ayarlar ve Hakkında sayfaları (ana pencere içeriği; yan menüdeki öğeye göre). */
 export function SettingsPage({ sayfa = "ayarlar" }: { sayfa?: "ayarlar" | "hakkinda" }) {
