@@ -15,6 +15,7 @@
     "postinstall": "node scripts/fetch-tools.cjs",
     "fetch-tools": "node scripts/fetch-tools.cjs",
     "icons": "electron scripts/make-icons.cjs",
+    "denetim": "node scripts/denetim.mjs .",
     "dev": "vite",
     "surum-esitle": "node scripts/surum-esitle.cjs",
     "surum-kontrol": "node scripts/surum-esitle.cjs --kontrol",
