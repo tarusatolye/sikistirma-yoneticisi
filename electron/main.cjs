@@ -56,7 +56,6 @@ function addRecent(p) {
 }
 
 let mainWindow = null;
-let settingsWindow = null;
 
 function emit(event, payload) {
   if (mainWindow && !mainWindow.isDestroyed()) {
@@ -77,40 +76,6 @@ let manualCheck = false;
 function setUpdateState(s) {
   updateState = s;
   broadcast('update_state', s);
-}
-
-const AYAR_PENCERE = { width: 780, height: 600, minWidth: 680, minHeight: 480 };
-
-function openSettingsWindow() {
-  if (settingsWindow && !settingsWindow.isDestroyed()) {
-    if (settingsWindow.isMinimized()) settingsWindow.restore();
-    settingsWindow.focus();
-    return;
-  }
-  settingsWindow = new BrowserWindow({
-    ...AYAR_PENCERE,
-    resizable: true,
-    title: settings.language === 'en' ? 'Settings' : 'Ayarlar',
-    icon: path.join(__dirname, '..', 'docs', 'icon.png'),
-    backgroundColor: '#050505',
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.cjs'),
-      contextIsolation: true,
-      nodeIntegration: false
-    }
-  });
-  settingsWindow.setMenuBarVisibility(false);
-  settingsWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (/^https:\/\//.test(url)) shell.openExternal(url);
-    return { action: 'deny' };
-  });
-  settingsWindow.webContents.on('will-navigate', (e) => e.preventDefault());
-  const dist = path.join(__dirname, '..', 'dist', 'ayarlar.html');
-  if (fs.existsSync(dist)) settingsWindow.loadFile(dist);
-  else settingsWindow.loadURL('http://localhost:5173/ayarlar.html');
-  settingsWindow.on('closed', () => {
-    settingsWindow = null;
-  });
 }
 
 function focusWindow() {
@@ -261,15 +226,8 @@ ipcMain.handle('invoke', async (e, cmd, args = {}) => {
         app.setLoginItemSettings({ openAtLogin: Boolean(settings.start_at_login) });
       }
       broadcast('settings_changed', settings);
-      if (settingsWindow && !settingsWindow.isDestroyed()) {
-        settingsWindow.setTitle(settings.language === 'en' ? 'Settings' : 'Ayarlar');
-      }
       return settings;
     }
-
-    case 'open_settings':
-      openSettingsWindow();
-      return null;
 
     case 'get_update_state':
       return updateState;

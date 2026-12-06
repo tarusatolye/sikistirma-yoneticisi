@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Folder, FolderOpen, ChevronDown, ChevronRight, History, Trash2, FileArchive } from "lucide-react";
+import { Settings as SettingsIcon, Folder, FolderOpen, ChevronDown, ChevronRight, History, Trash2, FileArchive } from "lucide-react";
 import { TreeNode } from "../tree";
 import { T } from "../i18n";
 import { baseName } from "../format";
@@ -14,6 +14,9 @@ interface SidebarProps {
   activeArchive: string | null;
   onOpenRecent: (path: string) => void;
   onClearRecent: () => void;
+  /** Ayarlar sayfası açık mı; açıksa yan menüde seçili görünür. */
+  settingsActive: boolean;
+  onOpenSettings: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -26,6 +29,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   activeArchive,
   onOpenRecent,
   onClearRecent,
+  settingsActive,
+  onOpenSettings,
 }) => {
   const [expanded, setExpanded] = useState<Set<string>>(new Set([""]));
   const [recentOpen, setRecentOpen] = useState(true);
@@ -88,10 +93,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <div className="flex flex-col select-none text-[var(--text)] text-[13px]">
+    <div className="flex flex-col h-full select-none text-[var(--text)] text-[13px]">
       <div className="px-1 pb-2 text-xs font-medium text-[var(--muted)]">{t.sidebar.folders}</div>
 
-      <div className="space-y-0.5">
+      <div className="space-y-0.5 flex-1 min-h-0 overflow-y-auto">
         {root ? renderNode(root, 0) : <div className="px-2.5 py-1.5 text-xs text-[#6e7687]">{t.sidebar.noArchive}</div>}
 
         {recent.length > 0 && (
@@ -125,6 +130,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
               ))}
           </>
         )}
+      </div>
+
+      <div className="pt-2 mt-2 border-t border-[var(--bdr-1)]">
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={onOpenSettings}
+          onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onOpenSettings()}
+          className={`flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer transition-colors ${
+            settingsActive ? "bg-[var(--ovl-4)] text-[var(--text)] font-medium" : "hover:bg-[var(--ovl-3)] text-[var(--muted)]"
+          }`}
+        >
+          <SettingsIcon size={16} className="shrink-0" />
+          <span>{t.toolbar.settings}</span>
+        </div>
       </div>
     </div>
   );

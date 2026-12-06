@@ -90,7 +90,7 @@ test('lisans telif satırını korur', () => {
   assert.match(lic, /Copyright \(c\) 2026 tarusatolye/);
 });
 
-test('Ayarlar: modal yok, kit sayfası ayrı pencerede, anında kayıt', () => {
+test('Ayarlar: modal yok, kit sayfası ana pencerede, anında kayıt', () => {
   assert.ok(!fs.existsSync(path.join(kok, 'src', 'components', 'SettingsModal.tsx')), 'SettingsModal kaldırılmalı');
   const sayfa = fs.readFileSync(path.join(kok, 'src', 'SettingsPage.tsx'), 'utf8');
   assert.match(sayfa, /<AyarlarSayfasi/);
@@ -101,12 +101,13 @@ test('Ayarlar: modal yok, kit sayfası ayrı pencerede, anında kayıt', () => {
   assert.match(sayfa, /tur: "sikistirma"/);
   assert.doesNotMatch(sayfa, /<button|<select|className="[^"]*\b(bg|px|py|text)-/, 'Tailwind düğme/select yok');
   assert.doesNotMatch(sayfa, /onSave|Kaydet|Vazgeç|\.save\b|\.cancel\b/);
-  const html = fs.readFileSync(path.join(kok, 'ayarlar.html'), 'utf8');
-  assert.match(html, /ayarlar-main\.tsx/);
-  const giris = fs.readFileSync(path.join(kok, 'src', 'ayarlar-kabuk.css'), 'utf8');
-  assert.ok(giris.indexOf('tarus-masaustu-ayarlar.css') < giris.indexOf('./ayarlar.css"'), 'kit CSS uygulama CSS\'inden önce');
+  assert.ok(!fs.existsSync(path.join(kok, 'ayarlar.html')), 'Ayarlar ayrı pencere değil: ayarlar.html yok');
   const main = fs.readFileSync(path.join(kok, 'electron', 'main.cjs'), 'utf8');
-  assert.match(main, /AYAR_PENCERE = \{ width: 780, height: 600, minWidth: 680, minHeight: 480 \}/);
+  assert.doesNotMatch(main, /openSettingsWindow|open_settings/);
+  const app = fs.readFileSync(path.join(kok, 'src', 'App.tsx'), 'utf8');
+  assert.match(app, /<SettingsPage \/>/, 'Ayarlar ana pencerede sayfa olarak açılır');
+  const yan = fs.readFileSync(path.join(kok, 'src', 'components', 'Sidebar.tsx'), 'utf8');
+  assert.match(yan, /onOpenSettings/);
 });
 
 test('Hakkında: «v»siz sürüm, MacRAR/Mesut atfı yok', () => {

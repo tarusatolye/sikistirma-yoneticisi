@@ -7,7 +7,6 @@ import {
 import { AppSettings, ArchiveFormat, FORMAT_ORDER, Lang, RarStatus } from "./types";
 import { translations } from "./i18n";
 import { invoke, listen } from "./bridge";
-import { temaIzle } from "./tema";
 
 const DEPO = "https://github.com/tarusatolye/sikistirma-yoneticisi";
 const AYAR_LOGO = "/favicon.svg";
@@ -31,12 +30,6 @@ export function SettingsPage() {
       off2();
     };
   }, []);
-
-  useEffect(() => {
-    if (!s) return;
-    document.documentElement.lang = s.language;
-    return temaIzle(s.theme || "system");
-  }, [s?.theme, s?.language]);
 
   // Anında kayıt: her değişiklik hemen yazılır.
   const kaydet = useCallback(async (yama: Partial<AppSettings>) => {

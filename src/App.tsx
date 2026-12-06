@@ -26,6 +26,7 @@ import { AppSettings, ArchiveInfo, CompressOptions, FORMAT_CAPS, JobResult, List
 import { buildTree, parentPath, TreeNode } from "./tree";
 import { formatSize, baseName } from "./format";
 import { Sidebar } from "./components/Sidebar";
+import { SettingsPage } from "./SettingsPage";
 import { ArchiveTable, ContextAction } from "./components/ArchiveTable";
 import { PasswordModal } from "./components/PasswordModal";
 import { ChoiceModal, ChoiceRequest } from "./components/ChoiceModal";
@@ -75,6 +76,7 @@ export const App: React.FC = () => {
   const [rarReq, setRarReq] = useState<{ resolve: (installed: boolean) => void; page: string } | null>(null);
   const [compressItems, setCompressItems] = useState<string[] | null>(null);
   const [infoOpen, setInfoOpen] = useState(false);
+  const [view, setView] = useState<"archive" | "settings">("archive");
   const [progress, setProgress] = useState<(ProgressState & { id: number }) | null>(null);
   const [updateVersion, setUpdateVersion] = useState<string | null>(null);
   const [updateError, setUpdateError] = useState<string | null>(null);
@@ -196,6 +198,7 @@ export const App: React.FC = () => {
   // Open / reload
 
   const openArchive = async (path: string, opts: { keepDir?: boolean; password?: string | null } = {}) => {
+    setView("archive");
     if (!env.sevenZipFound) {
       await showError(t.result.openFailed, t.result.engineMissing);
       return false;
@@ -702,7 +705,7 @@ export const App: React.FC = () => {
         {toolButton(Trash2, t.toolbar.delete, () => deleteItems(selected), noArchive || !selected.length)}
         {toolButton(Info, `${t.toolbar.info} (Ctrl/⌘+I)`, () => setInfoOpen(true), noArchive)}
         {ayrac}
-        {toolButton(SettingsIcon, t.toolbar.settings, () => invoke("open_settings"))}
+        {toolButton(SettingsIcon, t.toolbar.settings, () => setView("settings"))}
       </div>
       <div className="flex items-center gap-2 ml-auto w-64">
         <div className="relative flex-1">
@@ -780,14 +783,17 @@ export const App: React.FC = () => {
             root={tree?.root || null}
             archiveName={archive?.info.name || ""}
             currentDir={search ? "\0" : currentDir}
+            settingsActive={view === "settings"}
+            onOpenSettings={() => setView("settings")}
             onSelectDir={(p) => {
+              setView("archive");
               setSearch("");
               setCurrentDir(p);
               setSelected([]);
             }}
             recent={settings.recent || []}
             activeArchive={archive?.info.path || null}
-            onOpenRecent={(p) => openArchive(p)}
+            onOpenRecent={(p) => { setView("archive"); openArchive(p); }}
             onClearRecent={() => {
               setSettings((s) => ({ ...s, recent: [] }));
               invoke("save_settings", { newSettings: { recent: [] } });
@@ -796,7 +802,9 @@ export const App: React.FC = () => {
         }
         durum={durum}
       >
-        {archive ? (
+        {view === "settings" ? (
+          <SettingsPage />
+        ) : archive ? (
           <ArchiveTable
             t={t}
             lang={lang}
