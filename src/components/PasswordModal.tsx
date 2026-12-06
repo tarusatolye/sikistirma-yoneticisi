@@ -36,7 +36,7 @@ export const PasswordModal: React.FC<PasswordModalProps> = ({ t, archiveName, wr
         }}
         className="space-y-3"
       >
-        <p className={`text-fs-sm leading-relaxed ${wrong ? "text-red-400" : "text-[#c0c5d1]"}`}>
+        <p className={`text-fs-sm leading-relaxed ${wrong ? "text-[var(--danger-text,var(--danger))]" : "text-[var(--muted2)]"}`}>
           {wrong ? p.wrong : fmt(p.prompt, { name: archiveName })}
         </p>
         <div className="relative">
@@ -52,7 +52,7 @@ export const PasswordModal: React.FC<PasswordModalProps> = ({ t, archiveName, wr
             type="button"
             title={p.show}
             onClick={() => setShow((s) => !s)}
-            className="absolute right-2 top-1.5 text-[#8e95a5] hover:text-white"
+            className="absolute right-2 top-1.5 text-[var(--muted)] hover:text-[var(--text)]"
           >
             {show ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>

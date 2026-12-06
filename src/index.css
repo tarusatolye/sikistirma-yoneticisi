@@ -15,20 +15,16 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
+  background: var(--ovl-4);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.4);
+  background: var(--ovl-5);
 }
 
-/* Modal perdesi: koyu temada standart rgba(0,0,0,.60); açık temada hafif slate. */
+/* Modal perdesi: aktif temanın zemininden türetilir (açık ve koyu temalarda okunur). */
 :root {
-  --perde: rgba(0, 0, 0, 0.6);
-}
-:root[data-theme='light'],
-.light {
-  --perde: rgba(15, 23, 42, 0.35);
+  --perde: color-mix(in srgb, color-mix(in srgb, var(--bg) 30%, black) 70%, transparent);
 }
 .modal-perde {
   background-color: var(--perde);

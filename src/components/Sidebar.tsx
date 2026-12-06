@@ -61,7 +61,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           onClick={() => onSelectDir(node.path)}
           style={{ paddingLeft: 6 + depth * 14 }}
           className={`flex items-center pr-2 py-1 rounded-md cursor-pointer transition-colors ${
-            isSelected ? "bg-[#333a46] text-white font-medium" : "hover:bg-[#282c33] text-[#cfd3dc]"
+            isSelected ? "bg-[var(--ovl-4)] text-[var(--text)] font-medium" : "hover:bg-[var(--ovl-3)] text-[var(--muted2)]"
           }`}
         >
           <button
@@ -69,16 +69,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
               e.stopPropagation();
               toggle(node.path);
             }}
-            className={`text-[#8e95a5] hover:text-white p-0.5 mr-0.5 ${dirs.length ? "" : "invisible"}`}
+            className={`text-[var(--muted)] hover:text-[var(--text)] p-0.5 mr-0.5 ${dirs.length ? "" : "invisible"}`}
           >
             {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
           </button>
           {node.path === "" ? (
             <FileArchive size={16} className="text-violet-400 shrink-0" />
           ) : isOpen || isSelected ? (
-            <FolderOpen size={16} className="text-[#8e95a5] shrink-0" />
+            <FolderOpen size={16} className="text-[var(--muted)] shrink-0" />
           ) : (
-            <Folder size={16} className="text-[#8e95a5] shrink-0" />
+            <Folder size={16} className="text-[var(--muted)] shrink-0" />
           )}
           <span className="ml-2 truncate">{node.path === "" ? archiveName : node.name}</span>
         </div>
@@ -92,20 +92,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="px-1 pb-2 text-fs-sm font-medium text-[var(--muted)]">{t.sidebar.folders}</div>
 
       <div className="space-y-0.5">
-        {root ? renderNode(root, 0) : <div className="px-2.5 py-1.5 text-fs-sm text-[#6e7687]">{t.sidebar.noArchive}</div>}
+        {root ? renderNode(root, 0) : <div className="px-2.5 py-1.5 text-fs-sm text-[var(--muted)]">{t.sidebar.noArchive}</div>}
 
         {recent.length > 0 && (
           <>
             <div className="pt-2 pb-1">
-              <div className="h-px bg-[#2d323b] mx-2" />
+              <div className="h-px bg-[var(--ovl-4)] mx-2" />
             </div>
-            <div className="group flex items-center justify-between px-1.5 py-1 text-[#8e95a5]">
-              <button onClick={() => setRecentOpen((o) => !o)} className="flex items-center space-x-1.5 hover:text-white">
+            <div className="group flex items-center justify-between px-1.5 py-1 text-[var(--muted)]">
+              <button onClick={() => setRecentOpen((o) => !o)} className="flex items-center space-x-1.5 hover:text-[var(--text)]">
                 {recentOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                 <History size={16} />
                 <span className="text-fs-sm">{t.sidebar.recent}</span>
               </button>
-              <button title={t.sidebar.clearRecent} aria-label={t.sidebar.clearRecent} onClick={onClearRecent} className="tarus-satir-islem p-0.5 hover:text-red-400 rounded">
+              <button title={t.sidebar.clearRecent} aria-label={t.sidebar.clearRecent} onClick={onClearRecent} className="tarus-satir-islem p-0.5 hover:text-[var(--danger-text,var(--danger))] rounded">
                 <Trash2 size={16} />
               </button>
             </div>
@@ -116,10 +116,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   title={p}
                   onClick={() => onOpenRecent(p)}
                   className={`flex items-center space-x-2 pl-7 pr-2 py-1 rounded-md cursor-pointer transition-colors ${
-                    p === activeArchive ? "text-white" : "text-[#a9b0c0] hover:bg-[#282c33]"
+                    p === activeArchive ? "text-[var(--text)]" : "text-[var(--muted)] hover:bg-[var(--ovl-3)]"
                   }`}
                 >
-                  <FileArchive size={16} className="text-[#8e95a5] shrink-0" />
+                  <FileArchive size={16} className="text-[var(--muted)] shrink-0" />
                   <span className="truncate text-fs-sm">{baseName(p)}</span>
                 </div>
               ))}

@@ -71,7 +71,7 @@ function iconFor(node: TreeNode) {
   if (node.isDir) return <Folder size={16} className="text-violet-400 shrink-0" />;
   const hit = EXT_ICONS.find(([re]) => re.test(node.name));
   const Icon = hit ? hit[1] : File;
-  return <Icon size={16} className="text-[#8e95a5] shrink-0" />;
+  return <Icon size={16} className="text-[var(--muted)] shrink-0" />;
 }
 
 export type ContextAction = "open" | "extractTo" | "extractHere" | "delete" | "copyName";
@@ -225,7 +225,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
       onClick={(e) => e.stopPropagation()}
       className="absolute -left-[3px] top-0 h-full w-[6px] cursor-col-resize z-10 group/handle"
     >
-      <div className="mx-auto h-full w-px bg-[#2d323b] group-hover/handle:bg-violet-500 group-hover/handle:w-0.5" />
+      <div className="mx-auto h-full w-px bg-[var(--ovl-4)] group-hover/handle:bg-violet-500 group-hover/handle:w-0.5" />
     </div>
   );
 
@@ -235,9 +235,9 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
       <div
         key={key}
         onClick={() => setSort((s) => ({ key, asc: s.key === key ? !s.asc : true }))}
-        className={`relative h-full flex items-center cursor-pointer hover:text-white ${key === "name" ? "pr-2" : "px-2"} ${
+        className={`relative h-full flex items-center cursor-pointer hover:text-[var(--text)] ${key === "name" ? "pr-2" : "px-2"} ${
           align === "right" ? "justify-end" : ""
-        } ${active ? "text-white" : ""}`}
+        } ${active ? "text-[var(--text)]" : ""}`}
       >
         {key !== "name" && resizeHandle(key as ColKey)}
         <span className="truncate">{label}</span>
@@ -353,7 +353,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
         onContext(action, selectedNodes());
       }}
       className={`w-full text-left px-3 py-1.5 flex items-center space-x-2 disabled:opacity-40 ${
-        danger ? "text-red-400 hover:bg-red-900/50 hover:text-red-200" : "hover:bg-violet-950 hover:text-white"
+        danger ? "text-[var(--danger-text,var(--danger))] hover:bg-[color-mix(in_srgb,var(--danger)_20%,transparent)] hover:text-[var(--danger)]" : "hover:bg-violet-950 hover:text-[var(--text)]"
       }`}
     >
       {icon}
@@ -364,18 +364,18 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
   return (
     <div
       ref={tableRef}
-      className="flex-1 flex flex-col overflow-hidden bg-[#181a1e] select-none text-[#d6d9e0] text-fs-md relative"
+      className="flex-1 flex flex-col overflow-hidden bg-[var(--bg)] select-none text-[var(--text)] text-fs-md relative"
       onContextMenu={(e) => {
         if ((e.target as HTMLElement).tagName !== "INPUT") e.preventDefault();
       }}
     >
       {/* Location bar */}
-      <div className="h-8 bg-[#1c1f24] border-b border-[#2d323b] px-3 flex items-center space-x-2 text-fs-sm text-[#a0a7b6]">
+      <div className="h-8 bg-[var(--card)] border-b border-[var(--bdr-1)] px-3 flex items-center space-x-2 text-fs-sm text-[var(--muted2)]">
         <button
           onClick={onUp}
           disabled={!canGoUp}
           title={t.table.up}
-          className="p-1 rounded hover:bg-[#343a46] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent"
+          className="p-1 rounded hover:bg-[var(--ovl-4)] hover:text-[var(--text)] disabled:opacity-30 disabled:hover:bg-transparent"
         >
           <ArrowUp size={16} />
         </button>
@@ -385,7 +385,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
       </div>
 
       {/* Table Header */}
-      <div className="h-7 bg-[#212429] border-b border-[#2d323b] grid text-[#8e95a5] text-fs-sm font-medium px-4 items-center" style={{ gridTemplateColumns }}>
+      <div className="h-7 bg-[var(--card)] border-b border-[var(--bdr-1)] grid text-[var(--muted)] text-fs-sm font-medium px-4 items-center" style={{ gridTemplateColumns }}>
         {header("name", t.table.name)}
         {cols.includes("encrypted") && header("encrypted", t.table.encrypted)}
         {cols.includes("size") && header("size", t.table.size, "right")}
@@ -406,7 +406,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
         onClick={(e) => e.target === e.currentTarget && !e.shiftKey && !e.metaKey && !e.ctrlKey && onSelect([])}
       >
         {sorted.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-[#6e7687] text-center p-8 space-y-3">
+          <div className="h-full flex flex-col items-center justify-center text-[var(--muted)] text-center p-8 space-y-3">
             <PackageOpen size={36} className="opacity-40" />
             <p className="text-fs-md">{searchMode ? t.table.noResults : t.table.emptyFolder}</p>
           </div>
@@ -434,25 +434,25 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
                   setMenu({ x: Math.min(window.innerWidth - 240, e.clientX), y: Math.min(window.innerHeight - 220, e.clientY) });
                 }}
                 style={{ gridTemplateColumns }}
-                className={`grid items-center px-4 py-1.5 border-b border-[#212429] cursor-default transition-colors ${
-                  isSelected ? "bg-[#3b2a5e] text-white" : isZebra ? "bg-[#1d2025] hover:bg-[#252930]" : "bg-[#181a1e] hover:bg-[#252930]"
+                className={`grid items-center px-4 py-1.5 border-b border-[var(--bdr-1)] cursor-default transition-colors ${
+                  isSelected ? "bg-[color-mix(in_srgb,var(--accent)_28%,transparent)] text-[var(--text)]" : isZebra ? "bg-[var(--ovl-1)] hover:bg-[var(--ovl-3)]" : "bg-[var(--bg)] hover:bg-[var(--ovl-3)]"
                 }`}
               >
                 <div className="flex items-center space-x-2.5 pr-2 min-w-0">
                   {iconFor(node)}
                   <div className="min-w-0">
                     <div className="truncate text-fs-md">{node.name}</div>
-                    {searchMode && <div className="text-fs-xs text-[#8e95a5] truncate">{node.path}</div>}
+                    {searchMode && <div className="text-fs-xs text-[var(--muted)] truncate">{node.path}</div>}
                   </div>
                 </div>
-                {cols.includes("encrypted") && <div className="px-2">{node.encrypted && <Lock size={16} className="text-amber-400" />}</div>}
-                {cols.includes("size") && <div className="px-2 text-right font-mono text-fs-sm text-[#c0c5d1] truncate">{formatSize(node.size, lang)}</div>}
-                {cols.includes("packed") && <div className="px-2 text-right font-mono text-fs-sm text-[#8e95a5] truncate">{packed > 0 ? formatSize(packed, lang) : "-"}</div>}
-                {cols.includes("ratio") && <div className="px-2 text-right font-mono text-fs-sm text-[#8e95a5] truncate">
+                {cols.includes("encrypted") && <div className="px-2">{node.encrypted && <Lock size={16} className="text-[var(--warning)]" />}</div>}
+                {cols.includes("size") && <div className="px-2 text-right font-mono text-fs-sm text-[var(--muted2)] truncate">{formatSize(node.size, lang)}</div>}
+                {cols.includes("packed") && <div className="px-2 text-right font-mono text-fs-sm text-[var(--muted)] truncate">{packed > 0 ? formatSize(packed, lang) : "-"}</div>}
+                {cols.includes("ratio") && <div className="px-2 text-right font-mono text-fs-sm text-[var(--muted)] truncate">
                   {node.size > 0 && packed > 0 ? `${Math.round((packed * 100) / node.size)}%` : "-"}
                 </div>}
-                {cols.includes("mtime") && <div className="px-2 font-mono text-fs-sm text-[#a0a7b6] truncate">{formatDate(node.mtime, lang)}</div>}
-                {cols.includes("crc") && <div className="px-2 font-mono text-fs-xs text-[#8e95a5] truncate">{node.crc}</div>}
+                {cols.includes("mtime") && <div className="px-2 font-mono text-fs-sm text-[var(--muted2)] truncate">{formatDate(node.mtime, lang)}</div>}
+                {cols.includes("crc") && <div className="px-2 font-mono text-fs-xs text-[var(--muted)] truncate">{node.crc}</div>}
               </div>
             );
           })
@@ -470,13 +470,13 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
         <div
           ref={menuRef}
           style={{ left: menu.x, top: menu.y }}
-          className="fixed w-56 bg-[#212429] border border-[#373d47] rounded-lg shadow-xl py-1 z-50 text-fs-sm text-[#d6d9e0]"
+          className="fixed w-56 bg-[var(--card)] border border-[var(--bdr-2)] rounded-lg shadow-xl py-1 z-50 text-fs-sm text-[var(--text)]"
         >
           {menuItem(<ExternalLink size={16} />, t.contextMenu.open, "open", false, selected.length !== 1)}
           {menuItem(<FolderOutput size={16} />, t.contextMenu.extractSelected, "extractTo")}
           {menuItem(<FolderInput size={16} />, t.contextMenu.extractHere, "extractHere")}
           {menuItem(<Copy size={16} />, t.contextMenu.copyName, "copyName")}
-          <div className="h-px bg-[#323843] my-1" />
+          <div className="h-px bg-[var(--ovl-4)] my-1" />
           {menuItem(<Trash2 size={16} />, t.contextMenu.delete, "delete", true, !canModify)}
         </div>
       )}

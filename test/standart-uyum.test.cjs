@@ -168,3 +168,27 @@ test('ana pencere tek boyut 780×600, en az 680×480, ortada', () => {
   const m = fs.readFileSync(path.join(kok, 'electron', 'main.cjs'), 'utf8');
   assert.match(m, /width:\s*780,\s*height:\s*600,\s*minWidth:\s*680,\s*minHeight:\s*480,\s*center:\s*true/);
 });
+
+test('tema: kit dışı dosyalarda sabit renk yok (yalnız tema token\'ları)', () => {
+  const dosyalar = [path.join(kok, 'index.html')];
+  const gez = (d) => { for (const a of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, a.name);
+    if (a.isDirectory()) gez(p); else if (/\.(tsx?|css)$/.test(a.name) && !kitMi(p) && !/[\\/]styles[\\/]tarus/.test(p)) dosyalar.push(p);
+  } };
+  gez(path.join(kok, 'src'));
+  const kotu = [];
+  for (const p of dosyalar) {
+    const s = fs.readFileSync(p, 'utf8').replace(/--uygulama-renk:\s*#[0-9a-fA-F]{6}/, '');
+    const m = s.match(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\b(?:text|bg|border|ring|divide|fill|stroke)-(?:white|black|red|amber|green|emerald|yellow|blue|gray|slate|zinc|neutral|orange|sky)\b/g);
+    if (m) kotu.push(path.relative(kok, p) + ': ' + [...new Set(m)].join(','));
+  }
+  // BrandMark: uygulama simgesinin kendi renkleri (marka), tema rengi değil.
+  assert.deepEqual(kotu.filter((k) => !k.startsWith(path.join('src', 'components', 'BrandMark.tsx'))), []);
+});
+
+test('tek başlık satırı: macOS\'ta yerel çubuk gizli, kabuk başlığı sürükleme alanı', () => {
+  const m = fs.readFileSync(path.join(kok, 'electron', 'main.cjs'), 'utf8');
+  assert.match(m, /titleBarStyle:\s*'hiddenInset'/);
+  const css = fs.readFileSync(path.join(kok, 'src', 'app.css'), 'utf8');
+  assert.match(css, /\.tarus-kabuk-baslik\s*{[^}]*-webkit-app-region:\s*drag/);
+});

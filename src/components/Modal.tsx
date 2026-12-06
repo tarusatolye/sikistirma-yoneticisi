@@ -25,27 +25,27 @@ export const Modal: React.FC<ModalProps> = ({ title, icon, onClose, width = "max
     <div className="fixed inset-0 z-50 modal-perde backdrop-blur-sm flex items-center justify-center p-4">
       <div
         role="dialog"
-        aria-modal="true"
-        className={`bg-[#24272d] border border-[#3b424e] rounded-xl w-full ${width} shadow-2xl overflow-hidden text-[#d4d8e2] text-fs-sm font-sans`}
+        aria-modal="true" aria-label={title}
+        className={`bg-[var(--card)] border border-[var(--bdr-2)] rounded-xl w-full ${width} max-h-full flex flex-col shadow-2xl overflow-hidden text-[var(--text)] text-fs-sm font-sans`}
       >
-        <div className="h-10 px-4 bg-[#1e2126] border-b border-[#323843] flex items-center justify-between select-none">
+        <div className="h-10 shrink-0 px-4 bg-[var(--surface)] border-b border-[var(--bdr-2)] flex items-center justify-between select-none">
           <div className="flex items-center space-x-2 min-w-0">
-            {icon && <span className="text-[#8e95a5] shrink-0">{icon}</span>}
-            <span className="font-medium text-white truncate">{title}</span>
+            {icon && <span className="text-[var(--muted)] shrink-0">{icon}</span>}
+            <span className="font-medium text-[var(--text)] truncate">{title}</span>
           </div>
           {onClose && (
             <button
               type="button"
               onClick={onClose}
-              className="text-[#8e95a5] hover:text-white p-1 rounded hover:bg-[#343a46] transition-colors"
+              className="text-[var(--muted)] hover:text-[var(--text)] p-1 rounded hover:bg-[var(--ovl-4)] transition-colors"
             >
               <X size={16} />
             </button>
           )}
         </div>
-        <div className="p-5">{children}</div>
+        <div className="p-5 flex-1 min-h-0 overflow-y-auto">{children}</div>
         {footer && (
-          <div className="flex items-center justify-end space-x-2 px-5 py-3 border-t border-[#323843] bg-[#212429]">{footer}</div>
+          <div className="shrink-0 flex items-center justify-end space-x-2 px-5 py-3 border-t border-[var(--bdr-2)] bg-[var(--card)]">{footer}</div>
         )}
       </div>
     </div>
@@ -55,9 +55,9 @@ export const Modal: React.FC<ModalProps> = ({ title, icon, onClose, width = "max
 type ButtonKind = "primary" | "secondary" | "danger";
 
 const KIND_CLASSES: Record<ButtonKind, string> = {
-  primary: "bg-violet-600 hover:bg-violet-500 text-white border-violet-500 font-medium shadow-sm",
-  secondary: "bg-[#2d323b] hover:bg-[#383e4a] text-[#cfd3dc] border-[#3b424e]",
-  danger: "bg-red-600 hover:bg-red-500 text-white border-red-500 font-medium",
+  primary: "is-birincil",
+  secondary: "is-ikincil",
+  danger: "is-tehlike",
 };
 
 export const Button: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { kind?: ButtonKind }> = ({
@@ -68,12 +68,12 @@ export const Button: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { 
   <button
     type="button"
     {...props}
-    className={`px-3.5 py-1 rounded border text-fs-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${KIND_CLASSES[kind]} ${className}`}
+    className={`tarus-ayar-dugme ${KIND_CLASSES[kind]} ${className}`}
   />
 );
 
 export const inputClass =
-  "w-full bg-[#181a1e] border border-[#343a46] rounded-md px-3 py-1.5 text-fs-sm text-white placeholder-[#6f7787] focus:outline-none focus:border-violet-500 transition-colors disabled:opacity-40";
+  "w-full bg-[var(--bg)] border border-[var(--bdr-2)] rounded-md px-3 py-1.5 text-fs-sm text-[var(--text)] placeholder-[var(--muted)] focus:outline-none focus:border-violet-500 transition-colors disabled:opacity-40";
 
 export const Checkbox: React.FC<{ checked: boolean; disabled?: boolean; onChange: (v: boolean) => void; label: string }> = ({
   checked,

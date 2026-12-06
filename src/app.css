@@ -41,3 +41,8 @@
 .sy-yan .tarus-yan-menu-ust { display: none; }
 .sy-yan .tarus-yan-menu-alt { padding-top: var(--sp-2); }
 .sy-kabuk .tarus-ayar-alan { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-6); }
+
+/* Tek başlık satırı: macOS'ta yerel çubuk gizli, kabuk başlığı pencereyi sürükler (trafik ışıkları için sol boşluk);
+   diğer sistemlerde yerel çubuk kullanılır, kabuk başlığı çizilmez. */
+.sy-kabuk.sy-mac .tarus-kabuk-baslik { -webkit-app-region: drag; padding-left: calc(var(--sp-8) * 2 + var(--sp-4)); }
+.sy-kabuk:not(.sy-mac) .tarus-kabuk-baslik { display: none; }

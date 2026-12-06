@@ -730,7 +730,7 @@ export const App: React.FC = () => {
     <div className="flex w-full items-center justify-between min-w-0">
       <div className="flex items-center gap-2.5 min-w-0">
         <span className="font-mono select-all">{__APP_VERSION__}</span>
-        <span className={`w-2 h-2 rounded-full ${env.sevenZipFound ? "bg-emerald-500" : "bg-amber-500"}`} />
+        <span className={`w-2 h-2 rounded-full ${env.sevenZipFound ? "bg-[var(--success)]" : "bg-[var(--warning)]"}`} />
         <span>{env.sevenZipFound ? t.statusBar.engineReady : t.statusBar.engineMissing}</span>
         {archive && (
           <span className="truncate">
@@ -773,7 +773,7 @@ export const App: React.FC = () => {
       onDrop={onDrop}
     >
       <UygulamaKabugu
-        className="sy-kabuk"
+        className={`sy-kabuk ${/Mac/.test(navigator.platform) ? "sy-mac" : ""}`}
         uygulama={t.appTitle}
         simge={<img src="/favicon.svg" alt="" />}
         arac={arac}
@@ -901,19 +901,19 @@ export const App: React.FC = () => {
 
       {/* Auto update notification toast */}
       {(updateVersion || updateError) && (
-        <div className="fixed bottom-10 right-4 z-50 bg-[#1e232d] border border-violet-500/60 shadow-2xl rounded-lg p-3.5 max-w-sm flex items-start space-x-3 backdrop-blur-md">
+        <div className="fixed bottom-10 right-4 z-50 bg-[var(--card)] border border-violet-500/60 shadow-2xl rounded-lg p-3.5 max-w-sm flex items-start space-x-3 backdrop-blur-md">
           <div className="w-8 h-8 rounded-full bg-violet-500/20 text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
             <CloudDownload size={16} />
           </div>
           <div className="flex-1 min-w-0">
-            <h4 className="text-fs-sm font-semibold text-white">{t.update.ready}</h4>
-            <p className="text-fs-xs text-[#a0a7b6] mt-0.5 leading-relaxed">{fmt(t.update.text, { version: updateVersion ?? "" })}</p>
+            <h4 className="text-fs-sm font-semibold text-[var(--text)]">{t.update.ready}</h4>
+            <p className="text-fs-xs text-[var(--muted2)] mt-0.5 leading-relaxed">{fmt(t.update.text, { version: updateVersion ?? "" })}</p>
             {updateError && (
-              <p className="text-fs-xs text-red-400 mt-1.5 leading-relaxed break-words">{t.update.failed} {updateError}</p>
+              <p className="text-fs-xs text-[var(--danger-text,var(--danger))] mt-1.5 leading-relaxed break-words">{t.update.failed} {updateError}</p>
             )}
             <div className="mt-2.5 flex items-center space-x-2">
               <Dugme gorunum="birincil" onClick={() => invoke("restart_and_update")}>{t.update.restart}</Dugme>
-              <button onClick={() => { setUpdateVersion(null); setUpdateError(null); }} className="px-2 py-1 text-fs-sm text-[#8e95a5] hover:text-white transition-colors">
+              <button onClick={() => { setUpdateVersion(null); setUpdateError(null); }} className="px-2 py-1 text-fs-sm text-[var(--muted)] hover:text-[var(--text)] transition-colors">
                 {t.update.later}
               </button>
             </div>

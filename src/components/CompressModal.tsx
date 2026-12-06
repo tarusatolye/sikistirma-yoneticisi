@@ -112,14 +112,14 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
         {/* Items */}
         <div className="space-y-1">
           <div className="flex items-center justify-between">
-            <label className="text-[#8e95a5] font-medium">
+            <label className="text-[var(--muted)] font-medium">
               {c.items} ({items.length})
             </label>
             <div className="flex items-center space-x-1.5">
               <button
                 type="button"
                 onClick={() => addItems(false)}
-                className="flex items-center space-x-1 text-fs-xs px-2 py-0.5 rounded bg-[#2a2f3a] hover:bg-[#353c4a] text-violet-400 border border-[#3b4352]"
+                className="flex items-center space-x-1 text-fs-xs px-2 py-0.5 rounded bg-[var(--ovl-3)] hover:bg-[var(--ovl-4)] text-violet-400 border border-[var(--bdr-2)]"
               >
                 <FilePlus2 size={16} />
                 <span>{c.addFiles}</span>
@@ -127,31 +127,31 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
               <button
                 type="button"
                 onClick={() => addItems(true)}
-                className="flex items-center space-x-1 text-fs-xs px-2 py-0.5 rounded bg-[#2a2f3a] hover:bg-[#353c4a] text-violet-400 border border-[#3b4352]"
+                className="flex items-center space-x-1 text-fs-xs px-2 py-0.5 rounded bg-[var(--ovl-3)] hover:bg-[var(--ovl-4)] text-violet-400 border border-[var(--bdr-2)]"
               >
                 <FolderPlus size={16} />
                 <span>{c.addFolder}</span>
               </button>
             </div>
           </div>
-          <ul className="h-24 overflow-y-auto bg-[#181a1e] border border-[#343a46] rounded-md py-1">
+          <ul className="h-24 overflow-y-auto bg-[var(--bg)] border border-[var(--bdr-2)] rounded-md py-1">
             {items.length === 0 ? (
-              <li className="px-3 py-2 text-fs-xs text-[#6e7687]">{c.noItems}</li>
+              <li className="px-3 py-2 text-fs-xs text-[var(--muted)]">{c.noItems}</li>
             ) : (
               items.map((it) => (
-                <li key={it} className="group flex items-center justify-between px-3 py-0.5 hover:bg-[#252930]" title={it}>
+                <li key={it} className="group flex items-center justify-between px-3 py-0.5 hover:bg-[var(--ovl-3)]" title={it}>
                   <div className="flex items-center space-x-2 min-w-0">
                     {/\.[^\\/]+$/.test(baseName(it)) ? (
-                      <File size={16} className="text-[#8e95a5] shrink-0" />
+                      <File size={16} className="text-[var(--muted)] shrink-0" />
                     ) : (
-                      <Folder size={16} className="text-[#8e95a5] shrink-0" />
+                      <Folder size={16} className="text-[var(--muted)] shrink-0" />
                     )}
-                    <span className="truncate text-[#c0c5d1]">{it}</span>
+                    <span className="truncate text-[var(--muted2)]">{it}</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setItems((prev) => prev.filter((p) => p !== it))}
-                    className="tarus-satir-islem p-0.5 text-[#8e95a5] hover:text-red-400"
+                    className="tarus-satir-islem p-0.5 text-[var(--muted)] hover:text-[var(--danger-text,var(--danger))]"
                   >
                     <X size={16} />
                   </button>
@@ -163,7 +163,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
 
         {/* Archive path */}
         <div className="space-y-1">
-          <label className="text-[#8e95a5] font-medium">{c.archivePath}</label>
+          <label className="text-[var(--muted)] font-medium">{c.archivePath}</label>
           <div className="flex space-x-2">
             <input
               type="text"
@@ -182,7 +182,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
-            <label className="text-[#8e95a5] font-medium">{c.format}</label>
+            <label className="text-[var(--muted)] font-medium">{c.format}</label>
             <Combobox
               ariaLabel={c.format}
               value={format}
@@ -191,16 +191,16 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
             />
           </div>
           <div className={`space-y-1 ${caps.level ? "" : "opacity-40 pointer-events-none"}`}>
-            <label className="text-[#8e95a5] font-medium">{c.level}</label>
+            <label className="text-[var(--muted)] font-medium">{c.level}</label>
             <Combobox ariaLabel={c.level} value={level} onChange={setLevel} options={c.levels.map((l, i) => ({ value: i, label: l }))} />
           </div>
         </div>
-        <p className="text-fs-xs text-[#8e95a5] -mt-2">{hint}</p>
+        <p className="text-fs-xs text-[var(--muted)] -mt-2">{hint}</p>
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
             <div className={`space-y-1 ${caps.password ? "" : "opacity-40"}`}>
-              <label className="text-[#8e95a5] font-medium">{c.password}</label>
+              <label className="text-[var(--muted)] font-medium">{c.password}</label>
               <div className="relative">
                 <input
                   type={showPw ? "text" : "password"}
@@ -213,7 +213,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
                   type="button"
                   disabled={!caps.password}
                   onClick={() => setShowPw((s) => !s)}
-                  className="absolute right-2 top-1.5 text-[#8e95a5] hover:text-white"
+                  className="absolute right-2 top-1.5 text-[var(--muted)] hover:text-[var(--text)]"
                 >
                   {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -224,16 +224,16 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
                 value={password2}
                 placeholder={c.passwordRepeat}
                 onChange={(e) => setPassword2(e.target.value)}
-                className={`${inputClass} font-mono ${pwMismatch && password2 ? "border-red-500" : ""}`}
+                className={`${inputClass} font-mono ${pwMismatch && password2 ? "border-[var(--danger)]" : ""}`}
               />
-              {pwMismatch && password2 && <p className="text-fs-xs text-red-400">{c.passwordMismatch}</p>}
+              {pwMismatch && password2 && <p className="text-fs-xs text-[var(--danger-text,var(--danger))]">{c.passwordMismatch}</p>}
             </div>
             <Checkbox checked={encryptNames} disabled={!caps.encryptNames || !password} onChange={setEncryptNames} label={c.encryptNames} />
           </div>
 
           <div className="space-y-2">
             <div className={`space-y-1 ${caps.volumes ? "" : "opacity-40 pointer-events-none"}`}>
-              <label className="text-[#8e95a5] font-medium">{c.volume}</label>
+              <label className="text-[var(--muted)] font-medium">{c.volume}</label>
               <Combobox
                 ariaLabel={c.volume}
                 value={volumePreset}
@@ -249,7 +249,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
                   value={volumeCustom}
                   placeholder="250m"
                   onChange={(e) => setVolumeCustom(e.target.value)}
-                  className={`${inputClass} font-mono ${volumeValid ? "" : "border-red-500"}`}
+                  className={`${inputClass} font-mono ${volumeValid ? "" : "border-[var(--danger)]"}`}
                 />
               )}
             </div>
