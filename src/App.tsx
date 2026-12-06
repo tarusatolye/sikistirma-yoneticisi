@@ -649,7 +649,7 @@ export const App: React.FC = () => {
   const toolButton = (icon: LucideIcon, title: string, onClick: () => void, disabled = false) => (
     <SimgeDugmesi simge={icon} etiket={title} onClick={onClick} disabled={disabled} />
   );
-  const ayrac = <span className="w-px h-4 bg-[var(--bdr-2)] mx-1" aria-hidden="true" />;
+  const ayrac = <span className="w-px h-4 bg-bdr-2 mx-1" aria-hidden="true" />;
 
   const noArchive = !archive;
   const location = search.trim()
@@ -670,7 +670,7 @@ export const App: React.FC = () => {
           <SimgeDugmesi simge={ChevronDown} etiket={t.toolbar.extract} onClick={() => setExtractMenuOpen(!extractMenuOpen)} disabled={noArchive} />
           {extractMenuOpen && archive && (
             <div
-              className="absolute left-0 top-full mt-1.5 w-64 bg-[var(--card)] border border-[var(--bdr-2)] rounded-lg shadow-xl py-1 z-50 text-fs-sm text-[var(--text)]"
+              className="absolute left-0 top-full mt-1.5 w-64 bg-panel border border-bdr-2 rounded-tok-md shadow-tok-md py-1 z-50 text-fs-sm text-fg"
               onMouseLeave={() => setExtractMenuOpen(false)}
             >
               {[
@@ -678,24 +678,16 @@ export const App: React.FC = () => {
                 [t.toolbar.extractFolder, () => extract("folder", null), "⌥/Alt+E"],
                 [t.toolbar.extractTo, () => extract("to", null), "⇧+E"],
               ].map(([label, fn, key]) => (
-                <button
-                  key={label as string}
-                  onClick={fn as () => void}
-                  className="w-full text-left px-3 py-1.5 hover:bg-[var(--ovl-3)] flex items-center justify-between"
-                >
+                <Dugme key={label as string} className="sy-duz sy-menu-oge" onClick={fn as () => void}>
                   <span>{label as string}</span>
-                  <span className="text-fs-tiny text-[var(--muted)] font-mono">{key as string}</span>
-                </button>
+                  <span className="text-fs-tiny text-muted font-mono">{key as string}</span>
+                </Dugme>
               ))}
-              <div className="h-px bg-[var(--bdr-1)] my-1" />
-              <button
-                disabled={!selected.length}
-                onClick={() => extract("to", selected)}
-                className="w-full text-left px-3 py-1.5 hover:bg-[var(--ovl-3)] flex items-center justify-between disabled:opacity-40 disabled:hover:bg-transparent"
-              >
+              <div className="h-px bg-bdr-1 my-1" />
+              <Dugme className="sy-duz sy-menu-oge" disabled={!selected.length} onClick={() => extract("to", selected)}>
                 <span>{t.toolbar.extractSelected}</span>
-                <span className="text-fs-xs text-[var(--muted)] font-mono">{selected.length}</span>
-              </button>
+                <span className="text-fs-xs text-muted font-mono">{selected.length}</span>
+              </Dugme>
             </div>
           )}
         </div>
@@ -709,7 +701,7 @@ export const App: React.FC = () => {
       </div>
       <div className="flex items-center gap-2 ml-auto w-64">
         <div className="relative flex-1">
-          <Search size={16} className="absolute left-2.5 top-2 text-[var(--muted)]" />
+          <Search size={16} className="absolute left-2.5 top-2 text-muted" />
           <input
             ref={searchRef}
             type="text"
@@ -718,7 +710,7 @@ export const App: React.FC = () => {
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t.toolbar.searchPrompt}
             aria-label={t.toolbar.searchPrompt}
-            className="w-full bg-[var(--input-bg)] border border-[var(--bdr-2)] rounded-md pl-8 pr-3 h-8 text-fs-sm text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors disabled:opacity-50"
+            className="w-full bg-input border border-bdr-2 rounded-tok-sm pl-8 pr-3 h-8 text-fs-sm text-fg placeholder:text-muted focus:outline-none focus:border-accent transition-colors disabled:opacity-50"
           />
         </div>
         {archive && toolButton(X, t.toolbar.close, closeArchive)}
@@ -727,9 +719,9 @@ export const App: React.FC = () => {
   );
 
   const durum = (
-    <div className="flex w-full items-center justify-between min-w-0">
-      <div className="flex items-center gap-2.5 min-w-0">
-        <span className={`w-2 h-2 rounded-full ${env.sevenZipFound ? "bg-[var(--success)]" : "bg-[var(--warning)]"}`} />
+    <div className="sy-durum">
+      <div className="sy-durum-sol">
+        <span aria-hidden="true" className={env.sevenZipFound ? "text-success" : "text-warning"}>●</span>
         <span>{env.sevenZipFound ? t.statusBar.engineReady : t.statusBar.engineMissing}</span>
         {archive && (
           <span className="truncate">
@@ -740,8 +732,8 @@ export const App: React.FC = () => {
         )}
       </div>
       {archive && (
-        <div className="flex items-center gap-4 font-mono">
-          {selected.length > 0 && <span className="text-[var(--accent-lt)]">{fmt(t.statusBar.selected, { count: selected.length })}</span>}
+        <div className="sy-durum-sag font-mono">
+          {selected.length > 0 && <span className="text-accent-lt">{fmt(t.statusBar.selected, { count: selected.length })}</span>}
           <div className="flex items-center gap-1.5">
             <Files size={16} />
             <span>
@@ -772,6 +764,7 @@ export const App: React.FC = () => {
       onDrop={onDrop}
     >
       <UygulamaKabugu
+        surum={__APP_VERSION__}
         className={`sy-kabuk ${/Mac/.test(navigator.platform) ? "sy-mac" : ""}`}
         uygulama={t.appTitle}
         simge={<img src="/favicon.svg" alt="" />}
@@ -802,7 +795,6 @@ export const App: React.FC = () => {
             <YanMenu dil={lang} ogeler={[]} aktif={view === "archive" ? "" : view} onSec={(id) => setView(id === YAN_HAKKINDA ? "hakkinda" : id === YAN_AYARLAR ? "ayarlar" : "archive")} />
           </div>
         }
-        surum={__APP_VERSION__}
         onBaglanti={(url) => invoke("open_external", { url })}
         durum={durum}
       >
@@ -843,8 +835,8 @@ export const App: React.FC = () => {
         )}
       {/* Drop overlay */}
       {dragging && (
-        <div className="absolute inset-2 z-40 rounded-xl border-2 border-dashed border-violet-500/70 bg-violet-950/30 flex items-center justify-center pointer-events-none">
-          <div className="flex flex-col items-center space-y-2 text-violet-300">
+        <div className="absolute inset-2 z-40 rounded-tok-lg border-2 border-dashed border-accent/70 bg-accent/15 flex items-center justify-center pointer-events-none">
+          <div className="flex flex-col items-center space-y-2 text-accent-lt">
             <Upload size={32} />
             <span className="text-fs-md font-medium">{t.drop.hint}</span>
           </div>
@@ -902,21 +894,19 @@ export const App: React.FC = () => {
 
       {/* Auto update notification toast */}
       {(updateVersion || updateError) && (
-        <div className="fixed bottom-10 right-4 z-50 bg-[var(--card)] border border-violet-500/60 shadow-2xl rounded-lg p-3.5 max-w-sm flex items-start space-x-3 backdrop-blur-md">
-          <div className="w-8 h-8 rounded-full bg-violet-500/20 text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
+        <div className="fixed bottom-10 right-4 z-50 bg-panel border border-accent/60 shadow-tok-lg rounded-tok-md p-3.5 max-w-sm flex items-start space-x-3 backdrop-blur-md">
+          <div className="w-8 h-8 rounded-tok-md bg-accent/20 text-accent-lt flex items-center justify-center shrink-0 mt-0.5">
             <CloudDownload size={16} />
           </div>
           <div className="flex-1 min-w-0">
-            <h4 className="text-fs-sm font-semibold text-[var(--text)]">{t.update.ready}</h4>
-            <p className="text-fs-xs text-[var(--muted2)] mt-0.5 leading-relaxed">{fmt(t.update.text, { version: updateVersion ?? "" })}</p>
+            <h4 className="text-fs-sm font-medium text-fg">{t.update.ready}</h4>
+            <p className="text-fs-xs text-muted2 mt-0.5 leading-relaxed">{fmt(t.update.text, { version: updateVersion ?? "" })}</p>
             {updateError && (
-              <p className="text-fs-xs text-[var(--danger-text,var(--danger))] mt-1.5 leading-relaxed break-words">{t.update.failed} {updateError}</p>
+              <p className="text-fs-xs text-danger mt-1.5 leading-relaxed break-words">{t.update.failed} {updateError}</p>
             )}
             <div className="mt-2.5 flex items-center space-x-2">
               <Dugme gorunum="birincil" onClick={() => invoke("restart_and_update")}>{t.update.restart}</Dugme>
-              <button onClick={() => { setUpdateVersion(null); setUpdateError(null); }} className="px-2 py-1 text-fs-sm text-[var(--muted)] hover:text-[var(--text)] transition-colors">
-                {t.update.later}
-              </button>
+              <Dugme onClick={() => { setUpdateVersion(null); setUpdateError(null); }}>{t.update.later}</Dugme>
             </div>
           </div>
         </div>

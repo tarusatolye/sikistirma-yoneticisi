@@ -1,3 +1,36 @@
+/* Tek uygulama stili: kabuk token'ları + Tailwind + uygulamaya özgü kurallar (kit CSS'i main.tsx'ten gelir). */
+@import "./styles/tarus.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::-webkit-scrollbar { width: var(--sp-2); height: var(--sp-2); }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ovl-4); border-radius: var(--r-sm); }
+::-webkit-scrollbar-thumb:hover { background: var(--ovl-5); }
+
+/* Modal perdesi: aktif temanın zemininden türetilir (açık ve koyu temalarda okunur). */
+.modal-perde { background-color: color-mix(in srgb, color-mix(in srgb, var(--bg) 30%, black) 70%, transparent); }
+
+/* Ağaç: satır yüksekliği denetim yüksekliği; alt düğümler üst düğümün içinde bir basamak girintili. */
+.sy-agac-satir { min-height: var(--ayar-denetim-h); padding-left: var(--sp-1); }
+.sy-agac-alt { padding-left: var(--sp-4); }
+.tarus-ayar-dugme.sy-agac-ok { width: var(--sp-6); height: var(--sp-6); }
+
+/* Kit Dugme'nin düz görünümü (menü/ağaç satırı): zemin ve çizgi yok. */
+/* Düz düğme içeriği tek satır: simge + metin yan yana. */
+.tarus-ayar-dugme.sy-duz > span { display: flex; align-items: center; gap: var(--sp-2); white-space: nowrap; }
+.tarus-ayar-dugme.sy-duz { padding: 0 var(--sp-2); background: transparent; border-color: transparent; color: var(--muted2); justify-content: flex-start; }
+.tarus-ayar-dugme.sy-duz:hover:not(:disabled) { background: var(--ovl-3); color: var(--text); }
+.tarus-ayar-dugme.sy-duz-tehlike { color: var(--danger-text, var(--danger)); }
+.tarus-ayar-dugme.sy-menu-oge { width: 100%; }
+.tarus-ayar-dugme.sy-esnek { flex: 1; min-width: 0; overflow: hidden; }
+.tarus-ayar-dugme.sy-menu-oge > span { display: flex; align-items: center; gap: var(--sp-2); width: 100%; }
+.tarus-ayar-dugme.sy-menu-oge > span:has(> span) { justify-content: space-between; }
+/* Alan içi simge düğmesi (şifre göster): girişin sağında. */
+.tarus-ayar-dugme.sy-alan-simge { position: absolute; right: 0; top: 0; background: transparent; border-color: transparent; }
+
 /* Uygulamaya özgü stil; kit sınıflarını (tarus-*) ezmez. */
 /* Uygulama rengi: simge plakasının üst rengi (docs/icon.svg). marka.json'da Sıkıştırma girişi yok; eklenince oradaki `renk` buraya yazılır. */
 :root { --uygulama-renk: #5b21b6; }
@@ -36,7 +69,8 @@
 /* Yan panel: klasör ağacı üstte kayar, Ayarlar/Hakkında menüsü altta sabit. */
 .sy-kabuk .tarus-kabuk-yan { display: flex; flex-direction: column; overflow: hidden; }
 .sy-yan { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: var(--sp-3); }
-.sy-yan-agac { flex: 1; min-height: 0; overflow-y: auto; }
+
+.sy-yan-agac { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; }
 .sy-yan .tarus-yan-menu { height: auto; flex: none; gap: 0; }
 .sy-yan .tarus-yan-menu-ust { display: none; }
 .sy-yan .tarus-yan-menu-alt { padding-top: var(--sp-2); }
@@ -46,3 +80,10 @@
    diğer sistemlerde yerel çubuk kullanılır, kabuk başlığı çizilmez. */
 .sy-kabuk.sy-mac .tarus-kabuk-baslik { -webkit-app-region: drag; padding-left: calc(var(--sp-8) * 2 + var(--sp-4)); }
 .sy-kabuk:not(.sy-mac) .tarus-kabuk-baslik { display: none; }
+
+/* Diyaloglarda seçim denetimi sütun genişliğinde (kit sabit genişliği ayar satırı içindir). */
+.modal-perde .tarus-ayar-secim { width: 100%; }
+/* Durum çubuğu özel yuvası: soldaki durum kısalır, sağdaki sayaçlar sığar. */
+.sy-durum { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--sp-4); min-width: 0; }
+.sy-durum-sol { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; overflow: hidden; white-space: nowrap; }
+.sy-durum-sag { display: flex; align-items: center; gap: var(--sp-4); flex-shrink: 0; }

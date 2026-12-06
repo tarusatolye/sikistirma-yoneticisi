@@ -20,6 +20,7 @@ import {
   ExternalLink,
   PackageOpen,
 } from "lucide-react";
+import { Dugme, SimgeDugmesi } from "./ayarlar";
 import { TreeNode } from "../tree";
 import { T } from "../i18n";
 import { Lang } from "../types";
@@ -68,10 +69,10 @@ const EXT_ICONS: [RegExp, React.FC<{ size?: number; className?: string }>][] = [
 ];
 
 function iconFor(node: TreeNode) {
-  if (node.isDir) return <Folder size={16} className="text-violet-400 shrink-0" />;
+  if (node.isDir) return <Folder size={16} className="text-accent-lt shrink-0" />;
   const hit = EXT_ICONS.find(([re]) => re.test(node.name));
   const Icon = hit ? hit[1] : File;
-  return <Icon size={16} className="text-[var(--muted)] shrink-0" />;
+  return <Icon size={16} className="text-muted shrink-0" />;
 }
 
 export type ContextAction = "open" | "extractTo" | "extractHere" | "delete" | "copyName";
@@ -223,9 +224,9 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
         setWidths({ ...DEFAULT_WIDTHS });
       }}
       onClick={(e) => e.stopPropagation()}
-      className="absolute -left-[3px] top-0 h-full w-[6px] cursor-col-resize z-10 group/handle"
+      className="absolute -left-0.5 top-0 h-full w-1.5 cursor-col-resize z-10 group/handle"
     >
-      <div className="mx-auto h-full w-px bg-[var(--ovl-4)] group-hover/handle:bg-violet-500 group-hover/handle:w-0.5" />
+      <div className="mx-auto h-full w-px bg-ovl-4 group-hover/handle:bg-accent group-hover/handle:w-0.5" />
     </div>
   );
 
@@ -235,9 +236,9 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
       <div
         key={key}
         onClick={() => setSort((s) => ({ key, asc: s.key === key ? !s.asc : true }))}
-        className={`relative h-full flex items-center cursor-pointer hover:text-[var(--text)] ${key === "name" ? "pr-2" : "px-2"} ${
+        className={`relative h-full flex items-center cursor-pointer hover:text-fg ${key === "name" ? "pr-2" : "px-2"} ${
           align === "right" ? "justify-end" : ""
-        } ${active ? "text-[var(--text)]" : ""}`}
+        } ${active ? "text-fg" : ""}`}
       >
         {key !== "name" && resizeHandle(key as ColKey)}
         <span className="truncate">{label}</span>
@@ -345,47 +346,38 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
   const selectedNodes = () => sorted.filter((n) => selected.includes(n.path));
 
   const menuItem = (icon: React.ReactNode, label: string, action: ContextAction, danger = false, disabled = false) => (
-    <button
+    <Dugme
       key={action}
+      className={`sy-duz sy-menu-oge ${danger ? "sy-duz-tehlike" : ""}`}
       disabled={disabled}
       onClick={() => {
         setMenu(null);
         onContext(action, selectedNodes());
       }}
-      className={`w-full text-left px-3 py-1.5 flex items-center space-x-2 disabled:opacity-40 ${
-        danger ? "text-[var(--danger-text,var(--danger))] hover:bg-[color-mix(in_srgb,var(--danger)_20%,transparent)] hover:text-[var(--danger)]" : "hover:bg-violet-950 hover:text-[var(--text)]"
-      }`}
     >
       {icon}
       <span>{label}</span>
-    </button>
+    </Dugme>
   );
 
   return (
     <div
       ref={tableRef}
-      className="flex-1 flex flex-col overflow-hidden bg-[var(--bg)] select-none text-[var(--text)] text-fs-md relative"
+      className="flex-1 flex flex-col overflow-hidden bg-base select-none text-fg text-fs-md relative"
       onContextMenu={(e) => {
         if ((e.target as HTMLElement).tagName !== "INPUT") e.preventDefault();
       }}
     >
       {/* Location bar */}
-      <div className="h-8 bg-[var(--card)] border-b border-[var(--bdr-1)] px-3 flex items-center space-x-2 text-fs-sm text-[var(--muted2)]">
-        <button
-          onClick={onUp}
-          disabled={!canGoUp}
-          title={t.table.up}
-          className="p-1 rounded hover:bg-[var(--ovl-4)] hover:text-[var(--text)] disabled:opacity-30 disabled:hover:bg-transparent"
-        >
-          <ArrowUp size={16} />
-        </button>
+      <div className="h-8 bg-panel border-b border-bdr-1 px-3 flex items-center space-x-2 text-fs-sm text-muted2">
+        <SimgeDugmesi simge={ArrowUp} etiket={t.table.up} onClick={onUp} disabled={!canGoUp} />
         <span className="truncate font-mono text-fs-xs" title={location}>
           {location}
         </span>
       </div>
 
       {/* Table Header */}
-      <div className="h-7 bg-[var(--card)] border-b border-[var(--bdr-1)] grid text-[var(--muted)] text-fs-sm font-medium px-4 items-center" style={{ gridTemplateColumns }}>
+      <div className="h-7 bg-panel border-b border-bdr-1 grid text-muted text-fs-sm font-medium px-4 items-center" style={{ gridTemplateColumns }}>
         {header("name", t.table.name)}
         {cols.includes("encrypted") && header("encrypted", t.table.encrypted)}
         {cols.includes("size") && header("size", t.table.size, "right")}
@@ -406,7 +398,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
         onClick={(e) => e.target === e.currentTarget && !e.shiftKey && !e.metaKey && !e.ctrlKey && onSelect([])}
       >
         {sorted.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-[var(--muted)] text-center p-8 space-y-3">
+          <div className="h-full flex flex-col items-center justify-center text-muted text-center p-8 space-y-3">
             <PackageOpen size={36} className="opacity-40" />
             <p className="text-fs-md">{searchMode ? t.table.noResults : t.table.emptyFolder}</p>
           </div>
@@ -434,25 +426,25 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
                   setMenu({ x: Math.min(window.innerWidth - 240, e.clientX), y: Math.min(window.innerHeight - 220, e.clientY) });
                 }}
                 style={{ gridTemplateColumns }}
-                className={`grid items-center px-4 py-1.5 border-b border-[var(--bdr-1)] cursor-default transition-colors ${
-                  isSelected ? "bg-[color-mix(in_srgb,var(--accent)_28%,transparent)] text-[var(--text)]" : isZebra ? "bg-[var(--ovl-1)] hover:bg-[var(--ovl-3)]" : "bg-[var(--bg)] hover:bg-[var(--ovl-3)]"
+                className={`grid items-center px-4 py-1.5 border-b border-bdr-1 cursor-default transition-colors ${
+                  isSelected ? "bg-accent/25 text-fg" : isZebra ? "bg-ovl-1 hover:bg-ovl-3" : "bg-base hover:bg-ovl-3"
                 }`}
               >
                 <div className="flex items-center space-x-2.5 pr-2 min-w-0">
                   {iconFor(node)}
                   <div className="min-w-0">
                     <div className="truncate text-fs-md">{node.name}</div>
-                    {searchMode && <div className="text-fs-xs text-[var(--muted)] truncate">{node.path}</div>}
+                    {searchMode && <div className="text-fs-xs text-muted truncate">{node.path}</div>}
                   </div>
                 </div>
-                {cols.includes("encrypted") && <div className="px-2">{node.encrypted && <Lock size={16} className="text-[var(--warning)]" />}</div>}
-                {cols.includes("size") && <div className="px-2 text-right font-mono text-fs-sm text-[var(--muted2)] truncate">{formatSize(node.size, lang)}</div>}
-                {cols.includes("packed") && <div className="px-2 text-right font-mono text-fs-sm text-[var(--muted)] truncate">{packed > 0 ? formatSize(packed, lang) : "-"}</div>}
-                {cols.includes("ratio") && <div className="px-2 text-right font-mono text-fs-sm text-[var(--muted)] truncate">
+                {cols.includes("encrypted") && <div className="px-2">{node.encrypted && <Lock size={16} className="text-warning" />}</div>}
+                {cols.includes("size") && <div className="px-2 text-right font-mono text-fs-sm text-muted2 truncate">{formatSize(node.size, lang)}</div>}
+                {cols.includes("packed") && <div className="px-2 text-right font-mono text-fs-sm text-muted truncate">{packed > 0 ? formatSize(packed, lang) : "-"}</div>}
+                {cols.includes("ratio") && <div className="px-2 text-right font-mono text-fs-sm text-muted truncate">
                   {node.size > 0 && packed > 0 ? `${Math.round((packed * 100) / node.size)}%` : "-"}
                 </div>}
-                {cols.includes("mtime") && <div className="px-2 font-mono text-fs-sm text-[var(--muted2)] truncate">{formatDate(node.mtime, lang)}</div>}
-                {cols.includes("crc") && <div className="px-2 font-mono text-fs-xs text-[var(--muted)] truncate">{node.crc}</div>}
+                {cols.includes("mtime") && <div className="px-2 font-mono text-fs-sm text-muted2 truncate">{formatDate(node.mtime, lang)}</div>}
+                {cols.includes("crc") && <div className="px-2 font-mono text-fs-xs text-muted truncate">{node.crc}</div>}
               </div>
             );
           })
@@ -460,7 +452,7 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
         {marquee && (
           <div
             data-testid="marquee"
-            className="absolute pointer-events-none z-20 border border-violet-500 bg-violet-500/20 rounded-[2px]"
+            className="absolute pointer-events-none z-20 border border-accent bg-accent/20 rounded-tok-sm"
             style={{ left: marquee.x1, top: marquee.y1, width: marquee.x2 - marquee.x1, height: marquee.y2 - marquee.y1 }}
           />
         )}
@@ -470,13 +462,13 @@ export const ArchiveTable: React.FC<ArchiveTableProps> = ({
         <div
           ref={menuRef}
           style={{ left: menu.x, top: menu.y }}
-          className="fixed w-56 bg-[var(--card)] border border-[var(--bdr-2)] rounded-lg shadow-xl py-1 z-50 text-fs-sm text-[var(--text)]"
+          className="fixed w-56 bg-panel border border-bdr-2 rounded-tok-md shadow-tok-md py-1 z-50 text-fs-sm text-fg"
         >
           {menuItem(<ExternalLink size={16} />, t.contextMenu.open, "open", false, selected.length !== 1)}
           {menuItem(<FolderOutput size={16} />, t.contextMenu.extractSelected, "extractTo")}
           {menuItem(<FolderInput size={16} />, t.contextMenu.extractHere, "extractHere")}
           {menuItem(<Copy size={16} />, t.contextMenu.copyName, "copyName")}
-          <div className="h-px bg-[var(--ovl-4)] my-1" />
+          <div className="h-px bg-ovl-4 my-1" />
           {menuItem(<Trash2 size={16} />, t.contextMenu.delete, "delete", true, !canModify)}
         </div>
       )}

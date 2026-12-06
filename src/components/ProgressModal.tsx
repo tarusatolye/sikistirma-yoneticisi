@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Loader2, ChevronDown, ChevronRight } from "lucide-react";
 import { Modal, Button } from "./Modal";
+import { Dugme } from "./ayarlar";
 import { T } from "../i18n";
 import { formatDuration } from "../format";
 
@@ -32,44 +33,33 @@ export const ProgressModal: React.FC<{ t: T; state: ProgressState; onCancel: () 
   return (
     <Modal
       title={`${state.title}${stepLabel}`}
-      icon={<Loader2 size={16} className="animate-spin text-violet-400" />}
+      icon={<Loader2 size={16} className="animate-spin text-accent-lt" />}
       footer={<Button onClick={onCancel}>{t.progress.cancel}</Button>}
     >
       <div className="space-y-3">
-        <div className="text-fs-md text-[var(--text)] font-medium truncate" title={state.subject}>
+        <div className="text-fs-md text-fg font-medium truncate" title={state.subject}>
           {state.subject}
         </div>
         <div>
-          <div className="w-full bg-[var(--ovl-4)] h-2 rounded-full overflow-hidden">
-            {pct === null ? (
-              <div className="h-full w-1/3 bg-violet-500 rounded-full animate-pulse" />
-            ) : (
-              <div className="bg-violet-500 h-full transition-all duration-300 rounded-full" style={{ width: `${Math.min(100, pct)}%` }} />
-            )}
+          <div className="tarus-ayar-ilerleme" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct ?? undefined}>
+            <span className={pct === null ? "w-1/3 animate-pulse" : ""} style={pct === null ? undefined : { width: `${Math.min(100, pct)}%` }} />
           </div>
-          <div className="flex items-center justify-between mt-1.5 font-mono text-fs-xs text-[var(--muted2)]">
-            <span className="text-violet-400 font-semibold">{pct === null ? "" : `${pct}%`}</span>
+          <div className="flex items-center justify-between mt-1.5 font-mono text-fs-xs text-muted2">
+            <span className="text-accent-lt font-medium">{pct === null ? "" : `${pct}%`}</span>
             <span>
               {t.progress.elapsed}: {formatDuration(elapsed)} · {t.progress.remaining}: {formatDuration(remaining)}
             </span>
           </div>
         </div>
-        <div className="text-fs-xs text-[var(--muted)] truncate font-mono" title={state.file}>
+        <div className="text-fs-xs text-muted truncate font-mono" title={state.file}>
           {state.file || t.progress.preparing}
         </div>
         <div>
-          <button
-            type="button"
-            onClick={() => setDetails((d) => !d)}
-            className="flex items-center space-x-1 text-fs-xs text-violet-400 hover:text-violet-300"
-          >
-            {details ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-            <span>
-              {details ? t.progress.hideDetails : t.progress.details} ({state.files.length})
-            </span>
-          </button>
+          <Dugme className="sy-duz" simge={details ? ChevronDown : ChevronRight} onClick={() => setDetails((d) => !d)}>
+            {details ? t.progress.hideDetails : t.progress.details} ({state.files.length})
+          </Dugme>
           {details && (
-            <ul className="mt-2 h-36 overflow-y-auto bg-[var(--surface)] border border-[var(--bdr-2)] rounded-md px-3 py-2 font-mono text-fs-xs text-[var(--muted2)] space-y-0.5">
+            <ul className="mt-2 h-36 overflow-y-auto bg-surface border border-bdr-2 rounded-tok-sm px-3 py-2 font-mono text-fs-xs text-muted2 space-y-0.5">
               {state.files.slice(-300).map((f, i) => (
                 <li key={i} className="truncate">
                   {f}

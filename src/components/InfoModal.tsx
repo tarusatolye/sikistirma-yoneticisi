@@ -35,8 +35,8 @@ export const InfoModal: React.FC<{ t: T; lang: Lang; info: ArchiveInfo; onClose:
       <dl className="grid grid-cols-[150px_1fr] gap-x-3 gap-y-1.5">
         {rows.map(([k, v]) => (
           <React.Fragment key={k}>
-            <dt className="text-[var(--muted)]">{k}</dt>
-            <dd className="text-[var(--text)] font-mono text-fs-xs break-all select-text">{v}</dd>
+            <dt className="text-muted">{k}</dt>
+            <dd className="text-fg font-mono text-fs-xs break-all select-text">{v}</dd>
           </React.Fragment>
         ))}
       </dl>

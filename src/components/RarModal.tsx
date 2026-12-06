@@ -43,15 +43,15 @@ export const RarModal: React.FC<{ t: T; platform: string; downloadPage: string; 
         </>
       }
     >
-      <div className="space-y-3 text-fs-sm text-[var(--muted2)] leading-relaxed">
+      <div className="space-y-3 text-fs-sm text-muted2 leading-relaxed">
         <p>{win ? r.textWin : r.textMac}</p>
         <ol className="list-decimal pl-5 space-y-1">
           {(win ? r.stepsWin : r.stepsMac).map((s) => (
             <li key={s}>{s}</li>
           ))}
         </ol>
-        <p className="text-[var(--muted)]">{r.note}</p>
-        {message && <p className={message.ok ? "text-[var(--success)]" : "text-[var(--danger-text,var(--danger))]"}>{message.text}</p>}
+        <p className="text-muted">{r.note}</p>
+        {message && <p className={message.ok ? "text-success" : "text-danger"}>{message.text}</p>}
       </div>
     </Modal>
   );

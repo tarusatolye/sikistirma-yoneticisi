@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Folder, FolderOpen, ChevronDown, ChevronRight, History, Trash2, FileArchive } from "lucide-react";
+import { Dugme, SimgeDugmesi } from "./ayarlar";
 import { TreeNode } from "../tree";
 import { T } from "../i18n";
 import { baseName } from "../format";
@@ -59,55 +60,53 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div key={node.path || "/"}>
         <div
           onClick={() => onSelectDir(node.path)}
-          style={{ paddingLeft: 6 + depth * 14 }}
-          className={`flex items-center pr-2 py-1 rounded-md cursor-pointer transition-colors ${
-            isSelected ? "bg-[var(--ovl-4)] text-[var(--text)] font-medium" : "hover:bg-[var(--ovl-3)] text-[var(--muted2)]"
+          className={`sy-agac-satir flex items-center pr-2 rounded-tok-sm cursor-pointer transition-colors ${
+            isSelected ? "bg-ovl-4 text-fg font-medium" : "hover:bg-ovl-3 text-muted2"
           }`}
         >
-          <button
+          <SimgeDugmesi
+            className={`sy-duz sy-agac-ok ${dirs.length ? "" : "invisible"}`}
+            simge={isOpen ? ChevronDown : ChevronRight}
+            etiket={node.path === "" ? archiveName : node.name}
+            aria-expanded={isOpen}
             onClick={(e) => {
               e.stopPropagation();
               toggle(node.path);
             }}
-            className={`text-[var(--muted)] hover:text-[var(--text)] p-0.5 mr-0.5 ${dirs.length ? "" : "invisible"}`}
-          >
-            {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-          </button>
+          />
           {node.path === "" ? (
-            <FileArchive size={16} className="text-violet-400 shrink-0" />
+            <FileArchive size={16} className="text-accent-lt shrink-0" />
           ) : isOpen || isSelected ? (
-            <FolderOpen size={16} className="text-[var(--muted)] shrink-0" />
+            <FolderOpen size={16} className="text-muted shrink-0" />
           ) : (
-            <Folder size={16} className="text-[var(--muted)] shrink-0" />
+            <Folder size={16} className="text-muted shrink-0" />
           )}
           <span className="ml-2 truncate">{node.path === "" ? archiveName : node.name}</span>
         </div>
-        {isOpen && dirs.map((d) => renderNode(d, depth + 1))}
+        {isOpen && <div className="sy-agac-alt">{dirs.map((d) => renderNode(d, depth + 1))}</div>}
       </div>
     );
   };
 
   return (
-    <div className="flex flex-col select-none text-[var(--text)] text-fs-md">
-      <div className="px-1 pb-2 text-fs-sm font-medium text-[var(--muted)]">{t.sidebar.folders}</div>
+    <div className="flex flex-col select-none text-fg text-fs-md">
+      <div className="px-1 pb-2 text-fs-sm font-medium text-muted">{t.sidebar.folders}</div>
 
       <div className="space-y-0.5">
-        {root ? renderNode(root, 0) : <div className="px-2.5 py-1.5 text-fs-sm text-[var(--muted)]">{t.sidebar.noArchive}</div>}
+        {root ? renderNode(root, 0) : <div className="px-2.5 py-1.5 text-fs-sm text-muted">{t.sidebar.noArchive}</div>}
 
         {recent.length > 0 && (
           <>
             <div className="pt-2 pb-1">
-              <div className="h-px bg-[var(--ovl-4)] mx-2" />
+              <div className="h-px bg-ovl-4 mx-2" />
             </div>
-            <div className="group flex items-center justify-between px-1.5 py-1 text-[var(--muted)]">
-              <button onClick={() => setRecentOpen((o) => !o)} className="flex items-center space-x-1.5 hover:text-[var(--text)]">
+            <div className="group flex items-center justify-between px-1.5 py-1 text-muted">
+              <Dugme className="sy-duz sy-esnek" aria-expanded={recentOpen} onClick={() => setRecentOpen((o) => !o)}>
                 {recentOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                 <History size={16} />
                 <span className="text-fs-sm">{t.sidebar.recent}</span>
-              </button>
-              <button title={t.sidebar.clearRecent} aria-label={t.sidebar.clearRecent} onClick={onClearRecent} className="tarus-satir-islem p-0.5 hover:text-[var(--danger-text,var(--danger))] rounded">
-                <Trash2 size={16} />
-              </button>
+              </Dugme>
+              <SimgeDugmesi className="tarus-satir-islem" simge={Trash2} etiket={t.sidebar.clearRecent} onClick={onClearRecent} />
             </div>
             {recentOpen &&
               recent.map((p) => (
@@ -115,11 +114,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   key={p}
                   title={p}
                   onClick={() => onOpenRecent(p)}
-                  className={`flex items-center space-x-2 pl-7 pr-2 py-1 rounded-md cursor-pointer transition-colors ${
-                    p === activeArchive ? "text-[var(--text)]" : "text-[var(--muted)] hover:bg-[var(--ovl-3)]"
+                  className={`flex items-center space-x-2 pl-7 pr-2 py-1 rounded-tok-sm cursor-pointer transition-colors ${
+                    p === activeArchive ? "text-fg" : "text-muted hover:bg-ovl-3"
                   }`}
                 >
-                  <FileArchive size={16} className="text-[var(--muted)] shrink-0" />
+                  <FileArchive size={16} className="text-muted shrink-0" />
                   <span className="truncate text-fs-sm">{baseName(p)}</span>
                 </div>
               ))}

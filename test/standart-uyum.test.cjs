@@ -7,6 +7,7 @@ const kok = path.join(__dirname, '..');
 
 // Kabuktan birebir kopyalanan dosyalar (§3A kopya kuralı): elle değiştirilmez, uygulama kurallarıyla taranmaz.
 const KIT_KOPYALARI = [
+  path.join('src', 'styles') + path.sep + 'tailwind.css',
   path.join('src', 'components', 'ayarlar') + path.sep,
   path.join('src', 'components', 'ui', 'Combobox.tsx'),
   path.join('src', 'utils', 'turkce.ts'),
@@ -38,8 +39,8 @@ test('modal perdesi sabit bg-black yerine --perde token\'ından gelir', () => {
     if (/fixed inset-0[^"`']*\bbg-black\//.test(s)) kaba.push(`${f}: bg-black perde`);
   }
   assert.deepEqual(kaba, []);
-  const css = fs.readFileSync(path.join(kok, 'src', 'index.css'), 'utf8');
-  assert.match(css, /\.modal-perde\s*{[^}]*var\(--perde\)/);
+  const css = fs.readFileSync(path.join(kok, 'src', 'app.css'), 'utf8');
+  assert.match(css, /\.modal-perde\s*{[^}]*var\(--bg\)/);
 });
 
 test('arayüz metninde uzun tire, büyük harf CSS ve gizli satır işlemi yok', () => {
@@ -143,7 +144,7 @@ test('ana pencere ortak kabukta: UygulamaKabugu, BosDurum, uygulama rengi', () =
   const css = fs.readFileSync(path.join(kok, 'src', 'app.css'), 'utf8');
   assert.match(css, /:root\s*{\s*--uygulama-renk:\s*#[0-9a-fA-F]{6}/);
   assert.doesNotMatch(css, /--accent\s*:/, 'ana pencerede --accent yazılmaz');
-  const giris = fs.readFileSync(path.join(kok, 'src', 'index.css'), 'utf8');
+  const giris = fs.readFileSync(path.join(kok, 'src', 'main.tsx'), 'utf8');
   assert.ok(giris.indexOf('tarus-masaustu-ayarlar.css') < giris.indexOf('./app.css'), 'kit CSS app.css\'ten önce');
 });
 
@@ -151,7 +152,7 @@ test('yazı: yalnız --fs-* token köprüsü; sabit px / text-xs|sm / text-[Npx]
   const dosyalar = [];
   const gez = (d) => { for (const a of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, a.name);
-    if (a.isDirectory()) gez(p); else if (/\.(tsx?|css)$/.test(a.name) && !kitMi(p) && !/[\\/]styles[\\/]tarus/.test(p)) dosyalar.push(p);
+    if (a.isDirectory()) gez(p); else if (/\.(tsx?|css)$/.test(a.name) && !kitMi(p) && !/[\\/]styles[\\/](tarus|tailwind)/.test(p)) dosyalar.push(p);
   } };
   gez(path.join(kok, 'src'));
   const kotu = [];
@@ -173,7 +174,7 @@ test('tema: kit dışı dosyalarda sabit renk yok (yalnız tema token\'ları)', 
   const dosyalar = [path.join(kok, 'index.html')];
   const gez = (d) => { for (const a of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, a.name);
-    if (a.isDirectory()) gez(p); else if (/\.(tsx?|css)$/.test(a.name) && !kitMi(p) && !/[\\/]styles[\\/]tarus/.test(p)) dosyalar.push(p);
+    if (a.isDirectory()) gez(p); else if (/\.(tsx?|css)$/.test(a.name) && !kitMi(p) && !/[\\/]styles[\\/](tarus|tailwind)/.test(p)) dosyalar.push(p);
   } };
   gez(path.join(kok, 'src'));
   const kotu = [];

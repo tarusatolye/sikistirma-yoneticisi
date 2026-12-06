@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { KeyRound, Eye, EyeOff } from "lucide-react";
 import { Modal, Button, inputClass } from "./Modal";
+import { SimgeDugmesi } from "./ayarlar";
 import { T, fmt } from "../i18n";
 
 interface PasswordModalProps {
@@ -19,6 +20,7 @@ export const PasswordModal: React.FC<PasswordModalProps> = ({ t, archiveName, wr
       title={p.title}
       icon={<KeyRound size={16} />}
       onClose={() => onSubmit(null)}
+      closeLabel={p.cancel}
       width="max-w-md"
       footer={
         <>
@@ -36,7 +38,7 @@ export const PasswordModal: React.FC<PasswordModalProps> = ({ t, archiveName, wr
         }}
         className="space-y-3"
       >
-        <p className={`text-fs-sm leading-relaxed ${wrong ? "text-[var(--danger-text,var(--danger))]" : "text-[var(--muted2)]"}`}>
+        <p className={`text-fs-sm leading-relaxed ${wrong ? "text-danger" : "text-muted2"}`}>
           {wrong ? p.wrong : fmt(p.prompt, { name: archiveName })}
         </p>
         <div className="relative">
@@ -48,14 +50,7 @@ export const PasswordModal: React.FC<PasswordModalProps> = ({ t, archiveName, wr
             placeholder={p.placeholder}
             className={`${inputClass} pr-9 font-mono`}
           />
-          <button
-            type="button"
-            title={p.show}
-            onClick={() => setShow((s) => !s)}
-            className="absolute right-2 top-1.5 text-[var(--muted)] hover:text-[var(--text)]"
-          >
-            {show ? <EyeOff size={16} /> : <Eye size={16} />}
-          </button>
+          <SimgeDugmesi className="sy-alan-simge" simge={show ? EyeOff : Eye} etiket={p.show} onClick={() => setShow((s) => !s)} />
         </div>
       </form>
     </Modal>

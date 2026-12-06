@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { PackagePlus, FilePlus2, FolderPlus, X, Folder, File, Eye, EyeOff } from "lucide-react";
 import { Modal, Button, Checkbox, inputClass } from "./Modal";
-import { Combobox } from "./Combobox";
+import { Dugme, Secim, SimgeDugmesi } from "./ayarlar";
 import { invoke } from "../bridge";
 import { T } from "../i18n";
 import { ArchiveFormat, CompressOptions, FORMAT_CAPS, FORMAT_ORDER } from "../types";
@@ -98,6 +98,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
       title={c.title}
       icon={<PackagePlus size={16} />}
       onClose={onCancel}
+      closeLabel={c.cancel}
       width="max-w-2xl"
       footer={
         <>
@@ -112,49 +113,29 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
         {/* Items */}
         <div className="space-y-1">
           <div className="flex items-center justify-between">
-            <label className="text-[var(--muted)] font-medium">
+            <label className="text-muted font-medium">
               {c.items} ({items.length})
             </label>
             <div className="flex items-center space-x-1.5">
-              <button
-                type="button"
-                onClick={() => addItems(false)}
-                className="flex items-center space-x-1 text-fs-xs px-2 py-0.5 rounded bg-[var(--ovl-3)] hover:bg-[var(--ovl-4)] text-violet-400 border border-[var(--bdr-2)]"
-              >
-                <FilePlus2 size={16} />
-                <span>{c.addFiles}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => addItems(true)}
-                className="flex items-center space-x-1 text-fs-xs px-2 py-0.5 rounded bg-[var(--ovl-3)] hover:bg-[var(--ovl-4)] text-violet-400 border border-[var(--bdr-2)]"
-              >
-                <FolderPlus size={16} />
-                <span>{c.addFolder}</span>
-              </button>
+              <Dugme simge={FilePlus2} onClick={() => addItems(false)}>{c.addFiles}</Dugme>
+              <Dugme simge={FolderPlus} onClick={() => addItems(true)}>{c.addFolder}</Dugme>
             </div>
           </div>
-          <ul className="h-24 overflow-y-auto bg-[var(--bg)] border border-[var(--bdr-2)] rounded-md py-1">
+          <ul className="h-24 overflow-y-auto bg-base border border-bdr-2 rounded-tok-sm py-1">
             {items.length === 0 ? (
-              <li className="px-3 py-2 text-fs-xs text-[var(--muted)]">{c.noItems}</li>
+              <li className="px-3 py-2 text-fs-xs text-muted">{c.noItems}</li>
             ) : (
               items.map((it) => (
-                <li key={it} className="group flex items-center justify-between px-3 py-0.5 hover:bg-[var(--ovl-3)]" title={it}>
+                <li key={it} className="group flex items-center justify-between px-3 py-0.5 hover:bg-ovl-3" title={it}>
                   <div className="flex items-center space-x-2 min-w-0">
                     {/\.[^\\/]+$/.test(baseName(it)) ? (
-                      <File size={16} className="text-[var(--muted)] shrink-0" />
+                      <File size={16} className="text-muted shrink-0" />
                     ) : (
-                      <Folder size={16} className="text-[var(--muted)] shrink-0" />
+                      <Folder size={16} className="text-muted shrink-0" />
                     )}
-                    <span className="truncate text-[var(--muted2)]">{it}</span>
+                    <span className="truncate text-muted2">{it}</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setItems((prev) => prev.filter((p) => p !== it))}
-                    className="tarus-satir-islem p-0.5 text-[var(--muted)] hover:text-[var(--danger-text,var(--danger))]"
-                  >
-                    <X size={16} />
-                  </button>
+                  <SimgeDugmesi className="tarus-satir-islem" simge={X} etiket={baseName(it)} onClick={() => setItems((prev) => prev.filter((p) => p !== it))} />
                 </li>
               ))
             )}
@@ -163,7 +144,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
 
         {/* Archive path */}
         <div className="space-y-1">
-          <label className="text-[var(--muted)] font-medium">{c.archivePath}</label>
+          <label className="text-muted font-medium">{c.archivePath}</label>
           <div className="flex space-x-2">
             <input
               type="text"
@@ -182,25 +163,20 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
-            <label className="text-[var(--muted)] font-medium">{c.format}</label>
-            <Combobox
-              ariaLabel={c.format}
-              value={format}
-              onChange={changeFormat}
-              options={FORMAT_ORDER.map((f) => ({ value: f, label: formatLabel(f) }))}
-            />
+            <label className="text-muted font-medium">{c.format}</label>
+            <Secim etiket={c.format} deger={format} onDegis={(v) => changeFormat(v as ArchiveFormat)} secenekler={FORMAT_ORDER.map((f) => ({ value: f, label: formatLabel(f) }))} />
           </div>
           <div className={`space-y-1 ${caps.level ? "" : "opacity-40 pointer-events-none"}`}>
-            <label className="text-[var(--muted)] font-medium">{c.level}</label>
-            <Combobox ariaLabel={c.level} value={level} onChange={setLevel} options={c.levels.map((l, i) => ({ value: i, label: l }))} />
+            <label className="text-muted font-medium">{c.level}</label>
+            <Secim etiket={c.level} deger={String(level)} onDegis={(v) => setLevel(Number(v))} secenekler={c.levels.map((l, i) => ({ value: String(i), label: l }))} />
           </div>
         </div>
-        <p className="text-fs-xs text-[var(--muted)] -mt-2">{hint}</p>
+        <p className="text-fs-xs text-muted -mt-2">{hint}</p>
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
             <div className={`space-y-1 ${caps.password ? "" : "opacity-40"}`}>
-              <label className="text-[var(--muted)] font-medium">{c.password}</label>
+              <label className="text-muted font-medium">{c.password}</label>
               <div className="relative">
                 <input
                   type={showPw ? "text" : "password"}
@@ -209,14 +185,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
                   onChange={(e) => setPassword(e.target.value)}
                   className={`${inputClass} pr-9 font-mono`}
                 />
-                <button
-                  type="button"
-                  disabled={!caps.password}
-                  onClick={() => setShowPw((s) => !s)}
-                  className="absolute right-2 top-1.5 text-[var(--muted)] hover:text-[var(--text)]"
-                >
-                  {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
+                <SimgeDugmesi className="sy-alan-simge" simge={showPw ? EyeOff : Eye} etiket={c.password} disabled={!caps.password} onClick={() => setShowPw((s) => !s)} />
               </div>
               <input
                 type={showPw ? "text" : "password"}
@@ -224,21 +193,21 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
                 value={password2}
                 placeholder={c.passwordRepeat}
                 onChange={(e) => setPassword2(e.target.value)}
-                className={`${inputClass} font-mono ${pwMismatch && password2 ? "border-[var(--danger)]" : ""}`}
+                className={`${inputClass} font-mono ${pwMismatch && password2 ? "border-danger-bg" : ""}`}
               />
-              {pwMismatch && password2 && <p className="text-fs-xs text-[var(--danger-text,var(--danger))]">{c.passwordMismatch}</p>}
+              {pwMismatch && password2 && <p className="text-fs-xs text-danger">{c.passwordMismatch}</p>}
             </div>
             <Checkbox checked={encryptNames} disabled={!caps.encryptNames || !password} onChange={setEncryptNames} label={c.encryptNames} />
           </div>
 
           <div className="space-y-2">
             <div className={`space-y-1 ${caps.volumes ? "" : "opacity-40 pointer-events-none"}`}>
-              <label className="text-[var(--muted)] font-medium">{c.volume}</label>
-              <Combobox
-                ariaLabel={c.volume}
-                value={volumePreset}
-                onChange={setVolumePreset}
-                options={VOLUME_PRESETS.map((v) => ({
+              <label className="text-muted font-medium">{c.volume}</label>
+              <Secim
+                etiket={c.volume}
+                deger={volumePreset}
+                onDegis={setVolumePreset}
+                secenekler={VOLUME_PRESETS.map((v) => ({
                   value: v,
                   label: v === "" ? c.volumeNone : v === "custom" ? c.volumeCustom : v.toUpperCase().replace(/([MG])$/, " $1B"),
                 }))}
@@ -249,7 +218,7 @@ export const CompressModal: React.FC<CompressModalProps> = ({ t, initialItems, d
                   value={volumeCustom}
                   placeholder="250m"
                   onChange={(e) => setVolumeCustom(e.target.value)}
-                  className={`${inputClass} font-mono ${volumeValid ? "" : "border-[var(--danger)]"}`}
+                  className={`${inputClass} font-mono ${volumeValid ? "" : "border-danger-bg"}`}
                 />
               )}
             </div>
