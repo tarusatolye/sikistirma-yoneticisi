@@ -1,16 +1,16 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/afis-koyu.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/readme/afis-acik.svg">
-  <img alt="tarus Sıkıştırma Yöneticisi — macOS ve Windows" src="docs/readme/afis-koyu.svg" width="100%">
+  <img alt="tarus tRar — macOS ve Windows" src="docs/readme/afis-koyu.svg" width="100%">
 </picture>
 
 <p align="center">
-  <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/github/license/tarusatolye/sikistirma-yoneticisi?style=flat-square&color=c8b89a&labelColor=0c0b0a&label=lisans"></a>
+  <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/github/license/tarusatolye/tRar?style=flat-square&color=c8b89a&labelColor=0c0b0a&label=lisans"></a>
   <img alt="Platform: macOS ve Windows" src="https://img.shields.io/badge/platform-macOS%20%C2%B7%20Windows-c8b89a?style=flat-square&labelColor=0c0b0a">
-  <a href="https://github.com/tarusatolye/sikistirma-yoneticisi/releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/tarusatolye/sikistirma-yoneticisi?style=flat-square&color=c8b89a&labelColor=0c0b0a&label=s%C3%BCr%C3%BCm"></a>
+  <a href="https://github.com/tarusatolye/tRar/releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/tarusatolye/tRar?style=flat-square&color=c8b89a&labelColor=0c0b0a&label=s%C3%BCr%C3%BCm"></a>
 </p>
 
-**Sıkıştırma Yöneticisi**, macOS ve Windows için sade bir arşiv aracıdır. RAR, ZIP, 7z ve 7-Zip'in okuduğu her biçimi açar; ZIP, 7z ve TAR arşivleri oluşturur, şifreyi yalnız gerektiğinde sorar.
+**tRar**, macOS ve Windows için sade bir arşiv aracıdır. RAR, ZIP, 7z ve 7-Zip'in okuduğu her biçimi açar; ZIP, 7z ve TAR arşivleri oluşturur, şifreyi yalnız gerektiğinde sorar.
 
 <img src="docs/readme/ekran-ana.png" alt="Ana pencere: klasör ağacı ve arşiv içeriği" width="100%">
 
@@ -38,7 +38,7 @@
 
 ### ◢ Kurulum
 
-[**Son sürümü indir →**](https://github.com/tarusatolye/sikistirma-yoneticisi/releases/latest)
+[**Son sürümü indir →**](https://github.com/tarusatolye/tRar/releases/latest)
 
 | Sistem | Dosya |
 |---|---|
@@ -73,7 +73,7 @@ Arşiv işlemleri için [7-Zip](https://www.7-zip.org) (© Igor Pavlov, GNU LGPL
 <details>
 <summary><b>English</b></summary>
 
-**Sıkıştırma Yöneticisi** (Archive Manager) is a simple archiver for macOS and Windows. It opens RAR, ZIP, 7z and every format 7-Zip reads, creates ZIP, 7z and TAR archives with passwords, solid mode and volumes, and asks for a password only when needed. Creating RAR needs RARLAB's own tool. Everything stays on your computer. Get it from [Releases](https://github.com/tarusatolye/sikistirma-yoneticisi/releases/latest). MIT licensed.
+**tRar** (Archive Manager) is a simple archiver for macOS and Windows. It opens RAR, ZIP, 7z and every format 7-Zip reads, creates ZIP, 7z and TAR archives with passwords, solid mode and volumes, and asks for a password only when needed. Creating RAR needs RARLAB's own tool. Everything stays on your computer. Get it from [Releases](https://github.com/tarusatolye/tRar/releases/latest). MIT licensed.
 
 </details>
 
