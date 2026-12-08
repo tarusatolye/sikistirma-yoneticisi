@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/afis-koyu.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/readme/afis-acik.svg">
-  <img alt="tarus tRar — macOS ve Windows" src="docs/readme/afis-koyu.svg" width="100%">
+  <img alt="tRar — macOS ve Windows" src="docs/readme/afis-koyu.svg" width="100%">
 </picture>
 
 <p align="center">
@@ -64,7 +64,7 @@ npm run dist:win     # Windows: kurulum ve taşınabilir exe
 
 ### ◢ Lisans ve atıf
 
-[MIT](LICENSE) © 2026 tarusatolye.
+[MIT](LICENSE) © 2026 tarusatolye. Kullanım koşulları ve sorumluluk reddi: [KULLANIM-SOZLESMESI.md](KULLANIM-SOZLESMESI.md).
 
 Arşiv işlemleri için [7-Zip](https://www.7-zip.org) (© Igor Pavlov, GNU LGPL) kullanılır ve kendi lisansıyla dağıtılır. RAR © Alexander Roshal, RARLAB; uygulamayla dağıtılmaz.
 
@@ -73,7 +73,7 @@ Arşiv işlemleri için [7-Zip](https://www.7-zip.org) (© Igor Pavlov, GNU LGPL
 <details>
 <summary><b>English</b></summary>
 
-**tRar** (Archive Manager) is a simple archiver for macOS and Windows. It opens RAR, ZIP, 7z and every format 7-Zip reads, creates ZIP, 7z and TAR archives with passwords, solid mode and volumes, and asks for a password only when needed. Creating RAR needs RARLAB's own tool. Everything stays on your computer. Get it from [Releases](https://github.com/tarusatolye/tRar/releases/latest). MIT licensed.
+**tRar** is a simple archiver for macOS and Windows. It opens RAR, ZIP, 7z and every format 7-Zip reads, creates ZIP, 7z and TAR archives with passwords, solid mode and volumes, and asks for a password only when needed. Creating RAR needs RARLAB's own tool. Everything stays on your computer. Get it from [Releases](https://github.com/tarusatolye/tRar/releases/latest). MIT licensed.
 
 </details>
 
