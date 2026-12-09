@@ -1,8 +1,8 @@
-tarus sıkıştırma yöneticisi - Son Kullanıcı Lisans ve Kullanım Sözleşmesi
+﻿tarus sıkıştırma yöneticisi - Son Kullanıcı Lisans ve Kullanım Sözleşmesi
 
 Yayımcı: tarusatolye
 Ürün: tarus sıkıştırma yöneticisi (Archive Manager)
-Sürüm: 0.0.7
+Sürüm: 0.0.8
 Telif Hakkı: (c) 2026 tarusatolye.
 
 1. KAPSAM VE KABUL

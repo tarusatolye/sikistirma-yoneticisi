@@ -486,7 +486,7 @@ function createWindow() {
     center: true,
     // Başlık satırı tek: macOS'ta yerel çubuk gizlenir, kabuğun başlığı sürükleme alanı olur; diğerlerinde yerel çubuk kalır.
     ...(process.platform === 'darwin' ? { titleBarStyle: 'hiddenInset', trafficLightPosition: { x: 14, y: 12 } } : {}),
-    title: 'Sıkıştırma Yöneticisi',
+    title: 'tRar',
     icon: path.join(__dirname, '..', 'docs', 'icon.png'),
     backgroundColor: '#181a1e',
     webPreferences: {

@@ -4,7 +4,7 @@ export function fmt(s: string, vars: Record<string, string | number>): string {
 }
 
 const tr = {
-  appTitle: "Sıkıştırma Yöneticisi",
+  appTitle: "tRar",
   toolbar: {
     open: "Arşiv Aç",
     compress: "Arşiv Oluştur",
@@ -236,7 +236,7 @@ const tr = {
   },
   update: {
     ready: "Yeni Sürüm Hazır!",
-    text: "Sıkıştırma Yöneticisi {version} indirildi. Güncellemeyi tamamlamak için yeniden başlatın.",
+    text: "tRar {version} indirildi. Güncellemeyi tamamlamak için yeniden başlatın.",
     restart: "Yeniden Başlat ve Güncelle",
     later: "Sonra",
     failed: "Güncelleme kurulamadı:",

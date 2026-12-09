@@ -1,8 +1,8 @@
 {
   "name": "sikistirma-yoneticisi",
   "private": true,
-  "version": "0.0.7",
-  "description": "tarus sıkıştırma yöneticisi — Windows ve macOS için açık kaynak kodlu arşiv yöneticisi",
+  "version": "0.0.8",
+  "description": "tRar — Windows ve macOS için açık kaynak kodlu arşiv yöneticisi",
   "author": "tarusatolye <yazilim@tarus.tr>",
   "copyright": "Copyright © 2026 tarusatolye",
   "license": "MIT",
@@ -26,19 +26,19 @@
     "test": "node --test test/*.test.cjs",
     "start": "electron electron/main.cjs",
     "dist": "npm run build && electron-builder",
-    "dist:win": "node scripts/fetch-tools.cjs --platform win && npm run build && electron-builder --win nsis portable --x64 -c.productName=\"Sıkıştırma Yöneticisi\" -c.win.executableName=\"Sikistirma Yoneticisi\"",
+    "dist:win": "node scripts/fetch-tools.cjs --platform win && npm run build && electron-builder --win nsis portable --x64 -c.productName=\"tRar\" -c.win.executableName=\"tRar\"",
     "dist:mac": "export APPLE_KEYCHAIN_PROFILE=\"${APPLE_KEYCHAIN_PROFILE:-tarus-notary}\" && node scripts/fetch-tools.cjs --platform mac && npm run build && electron-builder --mac dmg zip --arm64"
   },
   "build": {
     "afterSign": "scripts/notarize.cjs",
     "appId": "tr.tarus.sikistirmayoneticisi",
-    "productName": "Sikistirma Yoneticisi",
+    "productName": "tRar",
     "copyright": "Copyright © 2026 tarusatolye",
     "publish": [
       {
         "provider": "github",
         "owner": "tarusatolye",
-        "repo": "sikistirma-yoneticisi"
+        "repo": "tRar"
       }
     ],
     "directories": {
@@ -126,13 +126,13 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Sıkıştırma Yöneticisi",
-      "uninstallDisplayName": "Sıkıştırma Yöneticisi",
+      "shortcutName": "tRar",
+      "uninstallDisplayName": "tRar",
       "license": "build/license.txt",
-      "artifactName": "Sikistirma-Yoneticisi-Setup-${version}.${ext}"
+      "artifactName": "tRar-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "Sikistirma-Yoneticisi-${version}-portable.${ext}"
+      "artifactName": "tRar-${version}-portable.${ext}"
     },
     "mac": {
       "identity": "EMRE YILDIRIM (UQYJQL787C)",
@@ -157,7 +157,7 @@
       ],
       "icon": "build/icon.icns",
       "category": "public.app-category.utilities",
-      "artifactName": "Sikistirma-Yoneticisi-${version}-mac.${ext}",
+      "artifactName": "tRar-${version}-mac.${ext}",
       "extraResources": [
         {
           "from": "bin/mac",
