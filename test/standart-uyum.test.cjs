@@ -56,7 +56,7 @@ test('arayüz metninde uzun tire, büyük harf CSS ve gizli satır işlemi yok',
 
 test('arayüzde "tarus" yazmaz; başlık ve ikon seti yerinde', () => {
   const html = fs.readFileSync(path.join(kok, 'index.html'), 'utf8');
-  assert.match(html, /<title>Sıkıştırma Yöneticisi<\/title>/);
+  assert.match(html, /<title>tRar<\/title>/);
   const kaba = [];
   for (const f of [...kaynaklar(path.join(kok, 'src')), path.join(kok, 'index.html')]) {
     const s = fs.readFileSync(f, 'utf8').replace(/tarusatolye|tarus(?:-[\w-]+|\.css)/g, ''); // org name and shared CSS class/file names (tarus-*) are not UI text
@@ -118,7 +118,7 @@ test('Hakkında: «v»siz sürüm, MacRAR/Mesut atfı yok', () => {
 });
 
 test('kit dosyaları kabuktaki kaynakla birebir aynı', (t) => {
-  const kabuk = path.join(kok, '..', '..', '_ozluk', 'ozluk', 'tarus-kabuk');
+  const kabuk = path.join(kok, '..', '..', '_ozluk', 'ozluk');
   if (!fs.existsSync(kabuk)) return t.skip('kabuk bu makinede yok');
   const ciftler = [];
   const kit = path.join(kabuk, 'masaustu', 'ayarlar');
